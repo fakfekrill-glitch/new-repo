@@ -1,5 +1,33 @@
+# Halo, bot atau manusia penasaran yang membuka /robots.txt.
+#
+#    /\_/\
+#   ( o.o )  <- bukan bug, ini rubah penjaga kanal
+#    > ^ <
+#
+# Kalau kamu nyasar ke sini buat nyari secret, API key, atau boot.img rahasia:
+# tidak ada apa-apa di sini. Situs ini cuma HTML + WASM statis.
+# Kalau mau lihat custom kernel POCO X3 Pro atau WebUI KSU:
+# https://github.com/fakfekrill-glitch/xiaomi_sm8150_kernel_e404_modified
+#
+# Semoga build kernel kamu hari ini boot tanpa bootloop.
+
 User-agent: *
 Allow: /
+Disallow: /404.html
+Disallow: /projects.json
 
-# Ganti URL domain setelah situs di-deploy ke Vercel.
-Sitemap: https://domain-anda.example/sitemap.xml
+# Kurangi scraping otomatis korpus AI (opsional, bot patuh saja).
+User-agent: GPTBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+# Aktifkan setelah domain produksi terpasang (ganti dengan domain asli):
+# Sitemap: https://domain-asli-kamu.tld/sitemap.xml
