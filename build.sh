@@ -3,7 +3,7 @@ set -euo pipefail
 umask 022
 
 TRUNK_VERSION="0.22.2"
-TRUNK_ARCHIVE="trunk-x86_64-unknown-linux-gnu.tar.gz"
+TRUNK_ARCHIVE="trunk-x86_64-unknown-linux-musl.tar.gz"
 TRUNK_BASE_URL="https://github.com/trunk-rs/trunk/releases/download/v${TRUNK_VERSION}"
 WORK_DIR="$(mktemp -d)"
 trap 'rm -rf "$WORK_DIR"' EXIT
@@ -32,6 +32,11 @@ if ! command -v trunk >/dev/null 2>&1; then
       && printf '%s  %s\n' "$expected_sha" "${WORK_DIR}/${TRUNK_ARCHIVE}" | sha256sum -c -; then
       tar -xzf "${WORK_DIR}/${TRUNK_ARCHIVE}" -C "$HOME/.local/bin" trunk
       chmod 0755 "$HOME/.local/bin/trunk"
+      if ! "$HOME/.local/bin/trunk" --version >/dev/null 2>&1; then
+        echo "Binary trunk tidak kompatibel dengan libc runner, beralih ke cargo install --locked..."
+        rm -f "$HOME/.local/bin/trunk"
+        cargo install --locked trunk --version "${TRUNK_VERSION}"
+      fi
     else
       echo "Verifikasi SHA-256 trunk gagal, beralih ke cargo install --locked..."
       cargo install --locked trunk --version "${TRUNK_VERSION}"
@@ -43,4 +48,4 @@ if ! command -v trunk >/dev/null 2>&1; then
 fi
 
 echo "Menjalankan build release Trunk..."
-trunk build --release --locked
+trunk build --release --locked --skip-version-check
