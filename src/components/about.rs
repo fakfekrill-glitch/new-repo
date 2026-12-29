@@ -1,9 +1,10 @@
+use crate::i18n::copy;
 use crate::models::{safe_media_url, Lang, LoadState, PortfolioData};
 use leptos::prelude::*;
 
 #[component]
 pub fn AboutSection(
-    data_state: ReadSignal<LoadState<PortfolioData>>,
+    data_state: Signal<LoadState<PortfolioData>>,
     has_notes: Signal<bool>,
     lang: ReadSignal<Lang>,
 ) -> impl IntoView {
@@ -16,7 +17,7 @@ pub fn AboutSection(
                             {move || if has_notes.get() { "04" } else { "03" }}
                         </span>
                         <h2 class="section-title">
-                            {move || if lang.get().is_en() { "About & Experience" } else { "Tentang & Riwayat" }}
+                            {move || copy(lang.get()).about_title}
                         </h2>
                     </div>
 
@@ -24,28 +25,20 @@ pub fn AboutSection(
                         LoadState::Loading => view! {
                             <div class="state-panel" role="status" aria-live="polite">
                                 <p class="state-title">
-                                    {move || if lang.get().is_en() { "Loading profile" } else { "Memuat profil" }}
+                                    {move || copy(lang.get()).about_loading_title}
                                 </p>
                                 <p class="state-desc">
-                                    {move || if lang.get().is_en() {
-                                        "Fetching biography and experience from /projects.json."
-                                    } else {
-                                        "Biografi dan riwayat sedang diambil dari /projects.json."
-                                    }}
+                                    {move || copy(lang.get()).about_loading_desc}
                                 </p>
                             </div>
                         }.into_any(),
                         LoadState::Error(_) => view! {
                             <div class="state-panel" role="status">
                                 <p class="state-title">
-                                    {move || if lang.get().is_en() { "Profile unavailable" } else { "Profil belum tersedia" }}
+                                    {move || copy(lang.get()).about_error_title}
                                 </p>
                                 <p class="state-desc">
-                                    {move || if lang.get().is_en() {
-                                        "Fix or reload /projects.json to display biography and experience."
-                                    } else {
-                                        "Perbaiki atau muat ulang /projects.json untuk menampilkan biografi dan riwayat."
-                                    }}
+                                    {move || copy(lang.get()).about_error_desc}
                                 </p>
                             </div>
                         }.into_any(),
@@ -54,18 +47,12 @@ pub fn AboutSection(
                             let avatar_url = safe_media_url(&profile.avatar_url);
                             let avatar_alt = profile
                                 .avatar_alt
-                                .unwrap_or_else(|| format!("Foto profil {}", profile.name));
+                                .unwrap_or_else(|| copy(lang.get_untracked()).avatar_alt.to_string());
                             let cv_href = safe_media_url(&profile.cv_url);
                             let cv_label = profile
                                 .cv_label
                                 .filter(|s| !s.trim().is_empty())
-                                .unwrap_or_else(|| {
-                                    if lang.get_untracked().is_en() {
-                                        "Download CV (PDF)".to_string()
-                                    } else {
-                                        "Unduh CV (PDF)".to_string()
-                                    }
-                                });
+                                .unwrap_or_else(|| copy(lang.get_untracked()).cv_fallback.to_string());
                             let experience = data.experience;
                             view! {
                                 <div class="about-layout">
@@ -87,12 +74,12 @@ pub fn AboutSection(
                                                     <div
                                                         class="avatar-placeholder"
                                                         role="img"
-                                                        aria-label=move || if lang.get().is_en() { "Profile photo placeholder with monogram initials" } else { "Placeholder foto profil dengan inisial monogram" }
+                                                        aria-label=move || copy(lang.get()).profile_placeholder_aria
                                                     >
                                                         <div>
                                                             <p class="avatar-initials">{profile.monogram}</p>
                                                             <p class="avatar-caption">
-                                                                {move || if lang.get().is_en() { "[PROFILE PHOTO]" } else { "[FOTO PROFIL]" }}
+                                                                {move || copy(lang.get()).profile_photo_caption}
                                                             </p>
                                                         </div>
                                                     </div>
@@ -137,20 +124,16 @@ pub fn AboutSection(
 
                                     <div class="experience-block">
                                         <h3 class="subsection-title">
-                                            {move || if lang.get().is_en() { "Experience" } else { "Riwayat Pengalaman" }}
+                                            {move || copy(lang.get()).experience_title}
                                         </h3>
                                         {if experience.is_empty() {
                                             view! {
                                                 <div class="state-panel" role="status">
                                                     <p class="state-title">
-                                                        {move || if lang.get().is_en() { "No experience entries yet" } else { "Belum ada riwayat" }}
+                                                        {move || copy(lang.get()).experience_empty_title}
                                                     </p>
                                                     <p class="state-desc">
-                                                        {move || if lang.get().is_en() {
-                                                            "Add entries to the experience array in public/projects.json."
-                                                        } else {
-                                                            "Tambahkan entri pengalaman Anda pada array experience di public/projects.json."
-                                                        }}
+                                                        {move || copy(lang.get()).experience_empty_desc}
                                                     </p>
                                                 </div>
                                             }.into_any()

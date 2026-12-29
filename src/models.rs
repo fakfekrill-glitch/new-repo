@@ -112,13 +112,42 @@ pub enum Lang {
     #[default]
     Id,
     En,
+    Ja,
+    Zh,
+    Ko,
+    Ru,
+    Es,
+    Pt,
+    De,
+    Fr,
 }
 
 impl Lang {
-    pub fn toggle(self) -> Self {
+    pub const ALL: [Lang; 10] = [
+        Lang::Id,
+        Lang::En,
+        Lang::Ja,
+        Lang::Zh,
+        Lang::Ko,
+        Lang::Ru,
+        Lang::Es,
+        Lang::Pt,
+        Lang::De,
+        Lang::Fr,
+    ];
+
+    pub fn code(self) -> &'static str {
         match self {
-            Lang::Id => Lang::En,
-            Lang::En => Lang::Id,
+            Lang::Id => "ID",
+            Lang::En => "EN",
+            Lang::Ja => "JA",
+            Lang::Zh => "ZH",
+            Lang::Ko => "KO",
+            Lang::Ru => "RU",
+            Lang::Es => "ES",
+            Lang::Pt => "PT",
+            Lang::De => "DE",
+            Lang::Fr => "FR",
         }
     }
 
@@ -126,11 +155,46 @@ impl Lang {
         match self {
             Lang::Id => "id",
             Lang::En => "en",
+            Lang::Ja => "ja",
+            Lang::Zh => "zh-CN",
+            Lang::Ko => "ko",
+            Lang::Ru => "ru",
+            Lang::Es => "es",
+            Lang::Pt => "pt",
+            Lang::De => "de",
+            Lang::Fr => "fr",
         }
     }
 
-    pub fn is_en(self) -> bool {
-        matches!(self, Lang::En)
+    pub fn label(self) -> &'static str {
+        match self {
+            Lang::Id => "Bahasa Indonesia",
+            Lang::En => "English",
+            Lang::Ja => "日本語",
+            Lang::Zh => "简体中文",
+            Lang::Ko => "한국어",
+            Lang::Ru => "Русский",
+            Lang::Es => "Español",
+            Lang::Pt => "Português",
+            Lang::De => "Deutsch",
+            Lang::Fr => "Français",
+        }
+    }
+
+    pub fn from_code(code: &str) -> Option<Self> {
+        match code {
+            "ID" => Some(Lang::Id),
+            "EN" => Some(Lang::En),
+            "JA" => Some(Lang::Ja),
+            "ZH" => Some(Lang::Zh),
+            "KO" => Some(Lang::Ko),
+            "RU" => Some(Lang::Ru),
+            "ES" => Some(Lang::Es),
+            "PT" => Some(Lang::Pt),
+            "DE" => Some(Lang::De),
+            "FR" => Some(Lang::Fr),
+            _ => None,
+        }
     }
 }
 

@@ -5,12 +5,12 @@
     "monogram": "DR",
     "role": "Developer Custom Kernel POCO X3 Pro",
     "location": "Surabaya",
-    "availability": "Lagi fokus ke custom kernel",
-    "hero_headline": "Pengembangan custom kernel POCO X3 Pro dan kontrol perangkat berbasis KernelSU.",
-    "hero_summary": "Berbasis di Surabaya, saya mengerjakan build serta pengujian custom kernel untuk POCO X3 Pro dan WebUI kontrol berbasis KernelSU untuk manajemen perangkat.",
+    "availability": "Fokus mengembangkan custom kernel",
+    "hero_headline": "Mengembangkan custom kernel POCO X3 Pro dan panel WebUI berbasis KernelSU.",
+    "hero_summary": "Saya developer dari Surabaya yang fokus pada build dan pengujian custom kernel POCO X3 Pro serta pembuatan panel WebUI berbasis KernelSU untuk mengatur perangkat.",
     "bio_paragraphs": [
-      "Saya Dalu Raziq Hidayatullah, pengembang dari Surabaya yang saat ini fokus mengerjakan custom kernel untuk POCO X3 Pro.",
-      "Selain pekerjaan di sisi kernel, saya membangun antarmuka WebUI berbasis KernelSU agar pengaturan dan manajemen perangkat bisa dilakukan lewat tampilan web yang jelas."
+      "Saya Dalu Raziq Hidayatullah, developer dari Surabaya. Saat ini fokus utama saya adalah merawat dan menguji custom kernel untuk POCO X3 Pro.",
+      "Selain pekerjaan di sisi kernel, saya juga membangun panel WebUI berbasis KernelSU supaya pengaturan perangkat lebih rapi dan praktis diakses dari tampilan web."
     ],
     "email_placeholder": "daluraziq2@gmail.com",
     "email_is_configured": true,
@@ -30,10 +30,10 @@
       "category": "Android Kernel",
       "year": "Aktif",
       "role": "Developer Custom Kernel",
-      "summary": "Pengembangan, konfigurasi, build, dan pengujian custom kernel khusus perangkat POCO X3 Pro.",
-      "problem": "Kebutuhan menyesuaikan konfigurasi dan perilaku kernel sesuai pemakaian harian di perangkat POCO X3 Pro.",
-      "approach": "Menyiapkan toolchain kompilasi kernel, mengelola perubahan konfigurasi secara bertahap, lalu menguji hasil build langsung di perangkat dengan cadangan image boot.",
-      "outcome": "Pengembangan dan pemeliharaan masih berjalan. Kode sumber dan perubahan tersedia di repositori GitHub.",
+      "summary": "Pengembangan, konfigurasi, build, dan pengujian harian custom kernel untuk POCO X3 Pro.",
+      "problem": "Kebutuhan menyesuaikan konfigurasi dan perilaku kernel sesuai pemakaian harian pada perangkat POCO X3 Pro.",
+      "approach": "Menyiapkan toolchain kompilasi kernel, menerapkan perubahan konfigurasi secara bertahap, lalu menguji setiap build di perangkat dengan cadangan boot image.",
+      "outcome": "Proyek masih aktif dirawat. Kode sumber dan perubahan tersedia di repositori GitHub.",
       "stack": ["Linux Kernel", "Android Kernel", "C", "Shell", "POCO X3 Pro"],
       "status_label": "",
       "featured": true,
@@ -49,10 +49,10 @@
       "category": "WebUI & KSU",
       "year": "Aktif",
       "role": "Pengembang WebUI & Integrasi Sistem",
-      "summary": "Antarmuka kontrol berbasis web di atas KernelSU untuk mempermudah manajemen perangkat langsung dari satu panel.",
-      "problem": "Pengaturan perangkat melalui perintah shell berulang kurang nyaman dibaca dan rentan salah ketik.",
-      "approach": "Membungkus alur manajemen perangkat berbasis KernelSU ke antarmuka WebUI dengan kontrol yang jelas, validasi input, dan tampilan status hasil eksekusi.",
-      "outcome": "Digunakan untuk memanajemen perangkat berbasis KernelSU. Kode dan pembaruan mengikuti repositori GitHub yang tercantum.",
+      "summary": "Panel web di atas KernelSU agar pengaturan perangkat lebih praktis dalam satu tempat.",
+      "problem": "Menjalankan perintah shell yang sama berulang kali kurang nyaman dan rentan salah ketik.",
+      "approach": "Membuat antarmuka WebUI yang menghubungkan opsi manajemen KernelSU dengan kontrol sederhana, validasi input, dan tampilan status hasil perintah.",
+      "outcome": "Dipakai untuk manajemen perangkat berbasis KernelSU. Kode dan pembaruan mengikuti repositori GitHub yang tercantum.",
       "stack": ["KernelSU", "WebUI", "HTML/CSS", "JavaScript", "Shell"],
       "status_label": "",
       "featured": false,
@@ -66,25 +66,25 @@
     {
       "index": "01",
       "area": "Custom Kernel Android",
-      "description": "Konfigurasi, kompilasi, pengelolaan sumber kernel, serta pengujian boot untuk perangkat POCO X3 Pro.",
+      "description": "Konfigurasi, kompilasi, pengelolaan sumber kernel, serta uji boot pada perangkat POCO X3 Pro.",
       "items": ["Linux Kernel", "Android Kernel", "C", "POCO X3 Pro"]
     },
     {
       "index": "02",
       "area": "Integrasi KernelSU",
-      "description": "Menyiapkan alur manajemen perangkat berbasis KernelSU dengan pemisahan kontrol pengguna dan perintah sistem.",
+      "description": "Menyusun alur pengaturan perangkat berbasis KernelSU dengan pemisahan kontrol pengguna dan perintah sistem.",
       "items": ["KernelSU", "Shell", "Android"]
     },
     {
       "index": "03",
       "area": "WebUI Kontrol Perangkat",
-      "description": "Membangun panel web ringan agar pengaturan perangkat mudah diakses dan status perubahan terbaca jelas.",
+      "description": "Membuat panel web ringan agar pengaturan perangkat mudah dijangkau dan status perubahan terbaca jelas.",
       "items": ["WebUI", "HTML/CSS", "JavaScript"]
     },
     {
       "index": "04",
       "area": "Pengujian & Pemeliharaan",
-      "description": "Menjaga cadangan image boot sebelum uji coba, mencatat perubahan konfigurasi, dan mendokumentasikan hasil uji perangkat.",
+      "description": "Selalu menyimpan cadangan boot image sebelum pengujian, mencatat setiap perubahan konfigurasi, dan mendokumentasikan hasilnya.",
       "items": ["Git", "Build Toolchain", "Debugging"]
     }
   ],
@@ -95,10 +95,10 @@
       "title": "Alur Build dan Uji Aman Custom Kernel POCO X3 Pro",
       "date": "Aktif",
       "topic": "Android Kernel",
-      "summary": "Ringkasan langkah kerja dasar sebelum dan sesudah melakukan flashing kernel hasil kompilasi ke perangkat uji.",
+      "summary": "Langkah dasar sebelum dan sesudah melakukan flashing kernel hasil kompilasi ke perangkat uji.",
       "content": [
-        "Setiap perubahan konfigurasi atau patch kernel diuji secara bertahap agar penyebab masalah boot atau stabilitas lebih mudah dilacak.",
-        "Sebelum mem-flash hasil build baru, cadangan image boot bawaan disimpan terlebih dahulu agar perangkat bisa segera dipulihkan bila pengujian gagal."
+        "Setiap perubahan konfigurasi atau patch diuji bertahap agar sumber masalah boot atau stabilitas lebih mudah dilacak.",
+        "Cadangan boot image bawaan selalu disimpan sebelum flashing build baru supaya perangkat bisa segera dipulihkan bila pengujian gagal."
       ],
       "url": null,
       "status_label": ""
@@ -109,10 +109,10 @@
       "title": "Merancang WebUI Kontrol Berbasis KernelSU",
       "date": "Aktif",
       "topic": "WebUI & KSU",
-      "summary": "Catatan singkat memisahkan tampilan kontrol web dari skrip perintah sistem agar manajemen perangkat tetap rapi.",
+      "summary": "Catatan singkat soal memisahkan antarmuka web dari skrip perintah sistem agar pengaturan perangkat lebih rapi.",
       "content": [
-        "Antarmuka WebUI dipakai untuk menyajikan pilihan pengaturan yang sering diakses tanpa harus mengetik perintah shell panjang setiap saat.",
-        "Validasi nilai input dan pesan status setelah perintah dijalankan membantu mencegah salah konfigurasi serta memudahkan pelacakan bila ada perintah yang gagal."
+        "Panel WebUI dipakai untuk menyajikan opsi yang sering diubah tanpa perlu mengetik perintah shell panjang setiap kali.",
+        "Validasi input dan pesan status setelah perintah dijalankan membantu mencegah salah setelan serta memudahkan pelacakan saat terjadi kegagalan."
       ],
       "url": null,
       "status_label": ""
@@ -123,13 +123,13 @@
       "period": "Aktif",
       "role": "Developer Custom Kernel POCO X3 Pro",
       "organization": "Proyek Mandiri",
-      "summary": "Mengerjakan konfigurasi, kompilasi, dan pengujian custom kernel untuk perangkat POCO X3 Pro."
+      "summary": "Mengelola konfigurasi, kompilasi, dan pengujian custom kernel untuk POCO X3 Pro."
     },
     {
       "period": "Aktif",
       "role": "Pengembang WebUI Control (KernelSU)",
       "organization": "Proyek Mandiri",
-      "summary": "Membangun antarmuka WebUI berbasis KernelSU untuk membantu manajemen perangkat."
+      "summary": "Membangun antarmuka WebUI berbasis KernelSU untuk membantu pengaturan perangkat."
     }
   ]
 }

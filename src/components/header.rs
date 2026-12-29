@@ -1,4 +1,5 @@
 use crate::components::icons::{IconClose, IconMenu};
+use crate::i18n::copy;
 use crate::models::Lang;
 use leptos::ev;
 use leptos::html;
@@ -8,56 +9,21 @@ fn build_nav_items(
     has_notes: bool,
     lang: Lang,
 ) -> Vec<(&'static str, &'static str, &'static str, &'static str)> {
-    let en = lang.is_en();
+    let c = copy(lang);
     if has_notes {
         vec![
-            ("01", "karya", if en { "Work" } else { "Karya" }, "#karya"),
-            (
-                "02",
-                "kemampuan",
-                if en { "Capabilities" } else { "Kemampuan" },
-                "#kemampuan",
-            ),
-            (
-                "03",
-                "catatan",
-                if en { "Notes" } else { "Catatan" },
-                "#catatan",
-            ),
-            (
-                "04",
-                "tentang",
-                if en { "About" } else { "Tentang" },
-                "#tentang",
-            ),
-            (
-                "05",
-                "kontak",
-                if en { "Contact" } else { "Kontak" },
-                "#kontak",
-            ),
+            ("01", "karya", c.nav_work, "#karya"),
+            ("02", "kemampuan", c.nav_capabilities, "#kemampuan"),
+            ("03", "catatan", c.nav_notes, "#catatan"),
+            ("04", "tentang", c.nav_about, "#tentang"),
+            ("05", "kontak", c.nav_contact, "#kontak"),
         ]
     } else {
         vec![
-            ("01", "karya", if en { "Work" } else { "Karya" }, "#karya"),
-            (
-                "02",
-                "kemampuan",
-                if en { "Capabilities" } else { "Kemampuan" },
-                "#kemampuan",
-            ),
-            (
-                "03",
-                "tentang",
-                if en { "About" } else { "Tentang" },
-                "#tentang",
-            ),
-            (
-                "04",
-                "kontak",
-                if en { "Contact" } else { "Kontak" },
-                "#kontak",
-            ),
+            ("01", "karya", c.nav_work, "#karya"),
+            ("02", "kemampuan", c.nav_capabilities, "#kemampuan"),
+            ("03", "tentang", c.nav_about, "#tentang"),
+            ("04", "kontak", c.nav_contact, "#kontak"),
         ]
     }
 }
@@ -98,7 +64,7 @@ pub fn Header(
     _monogram: Signal<String>,
     has_notes: Signal<bool>,
     lang: ReadSignal<Lang>,
-    on_toggle_lang: Callback<()>,
+    on_select_lang: Callback<Lang>,
 ) -> impl IntoView {
     let (mobile_open, set_mobile_open) = signal(false);
     let (active_section, set_active_section) = signal("");
@@ -167,7 +133,7 @@ pub fn Header(
 
                     <nav
                         class="nav-links-desktop"
-                        aria-label=move || if lang.get().is_en() { "Primary navigation" } else { "Navigasi utama" }
+                        aria-label=move || copy(lang.get()).nav_primary_aria
                     >
                         {move || {
                             nav_items
@@ -195,27 +161,36 @@ pub fn Header(
                     </nav>
 
                     <div class="nav-controls">
-                        <button
-                            type="button"
-                            class="icon-btn lang-btn"
-                            aria-label=move || {
-                                if lang.get().is_en() {
-                                    "Switch interface language to Indonesian"
-                                } else {
-                                    "Ganti bahasa antarmuka ke Inggris"
+                        <div class="lang-picker">
+                            <span class="lang-picker-code" aria-hidden="true">
+                                {move || lang.get().code()}
+                            </span>
+                            <span class="lang-picker-caret" aria-hidden="true">"▾"</span>
+                            <select
+                                id="lang-select"
+                                class="lang-select"
+                                aria-label=move || copy(lang.get()).lang_aria
+                                prop:value=move || lang.get().code()
+                                on:change=move |ev| {
+                                    if let Some(next) = Lang::from_code(&event_target_value(&ev)) {
+                                        on_select_lang.run(next);
+                                    }
                                 }
-                            }
-                            aria-pressed=move || if lang.get().is_en() { "true" } else { "false" }
-                            on:click=move |_| on_toggle_lang.run(())
-                        >
-                            <span class=move || if !lang.get().is_en() { "lang-code is-active" } else { "lang-code" }>
-                                "ID"
-                            </span>
-                            <span class="lang-sep" aria-hidden="true">"/"</span>
-                            <span class=move || if lang.get().is_en() { "lang-code is-active" } else { "lang-code" }>
-                                "EN"
-                            </span>
-                        </button>
+                            >
+                                {Lang::ALL
+                                    .into_iter()
+                                    .map(|item| {
+                                        let code = item.code();
+                                        let label = item.label();
+                                        view! {
+                                            <option value=code selected=move || lang.get() == item>
+                                                {label}
+                                            </option>
+                                        }
+                                    })
+                                    .collect_view()}
+                            </select>
+                        </div>
 
                         <button
                             type="button"
@@ -224,11 +199,11 @@ pub fn Header(
                             aria-controls="mobile-nav-drawer"
                             aria-expanded=move || if mobile_open.get() { "true" } else { "false" }
                             aria-label=move || {
-                                match (lang.get().is_en(), mobile_open.get()) {
-                                    (true, true) => "Close navigation menu",
-                                    (true, false) => "Open navigation menu",
-                                    (false, true) => "Tutup menu navigasi",
-                                    (false, false) => "Buka menu navigasi",
+                                let c = copy(lang.get());
+                                if mobile_open.get() {
+                                    c.close_menu_aria
+                                } else {
+                                    c.open_menu_aria
                                 }
                             }
                             on:click=move |_| set_mobile_open.update(|open| *open = !*open)
@@ -242,11 +217,8 @@ pub fn Header(
                             }}
                             <span>
                                 {move || {
-                                    match (lang.get().is_en(), mobile_open.get()) {
-                                        (true, true) => "Close",
-                                        (false, true) => "Tutup",
-                                        (_, false) => "Menu",
-                                    }
+                                    let c = copy(lang.get());
+                                    if mobile_open.get() { c.close } else { c.menu }
                                 }}
                             </span>
                         </button>
@@ -264,7 +236,7 @@ pub fn Header(
                     class="mobile-drawer"
                     hidden=move || !mobile_open.get()
                 >
-                    <nav aria-label=move || if lang.get().is_en() { "Mobile navigation" } else { "Navigasi seluler" }>
+                    <nav aria-label=move || copy(lang.get()).nav_mobile_aria>
                         <ul class="mobile-nav-list">
                             {move || {
                                 nav_items

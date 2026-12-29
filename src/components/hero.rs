@@ -1,3 +1,4 @@
+use crate::i18n::copy;
 use crate::models::{safe_media_url, Lang, Profile};
 use leptos::html;
 use leptos::prelude::*;
@@ -14,14 +15,14 @@ pub fn Hero(
 
     let headline = move || {
         profile.get().map(|p| p.hero_headline).unwrap_or_else(|| {
-            "Pengembangan custom kernel POCO X3 Pro dan kontrol perangkat berbasis KernelSU."
+            "Mengembangkan custom kernel POCO X3 Pro dan panel WebUI berbasis KernelSU."
                 .to_string()
         })
     };
 
     let summary = move || {
         profile.get().map(|p| p.hero_summary).unwrap_or_else(|| {
-            "Berbasis di Surabaya, saya mengerjakan build serta pengujian custom kernel untuk POCO X3 Pro dan WebUI kontrol berbasis KernelSU untuk manajemen perangkat."
+            "Saya developer dari Surabaya yang fokus pada build dan pengujian custom kernel POCO X3 Pro serta pembuatan panel WebUI berbasis KernelSU untuk mengatur perangkat."
                 .to_string()
         })
     };
@@ -42,13 +43,10 @@ pub fn Hero(
 
     let avatar_url = move || profile.get().and_then(|p| safe_media_url(&p.avatar_url));
     let avatar_alt = move || {
-        profile.get().and_then(|p| p.avatar_alt).unwrap_or_else(|| {
-            if lang.get().is_en() {
-                format!("Profile photo of {}", name())
-            } else {
-                format!("Foto profil {}", name())
-            }
-        })
+        profile
+            .get()
+            .and_then(|p| p.avatar_alt)
+            .unwrap_or_else(|| copy(lang.get()).avatar_alt.to_string())
     };
 
     let role = move || {
@@ -69,7 +67,7 @@ pub fn Hero(
         profile
             .get()
             .map(|p| p.availability)
-            .unwrap_or_else(|| "Lagi fokus ke custom kernel".to_string())
+            .unwrap_or_else(|| "Fokus mengembangkan custom kernel".to_string())
     };
 
     let on_pointer_move = move |ev: web_sys::PointerEvent| {
@@ -116,19 +114,19 @@ pub fn Hero(
 
                     <div class="hero-actions">
                         <a href="#karya" class="btn btn-primary">
-                            {move || if lang.get().is_en() { "View projects" } else { "Lihat daftar proyek" }}
+                            {move || copy(lang.get()).cta_projects}
                         </a>
                         <a href="#kontak" class="btn btn-secondary">
-                            {move || if lang.get().is_en() { "Send message" } else { "Kirim pesan" }}
+                            {move || copy(lang.get()).cta_contact}
                         </a>
                     </div>
 
                     <div class="hero-meta-line">
                         <span class="hero-meta-label">
-                            {move || if lang.get().is_en() { "Site stack: Rust + Leptos 0.8 (WASM)" } else { "Stack situs: Rust + Leptos 0.8 (WASM)" }}
+                            {move || copy(lang.get()).meta_stack}
                         </span>
                         <span class="hero-meta-label">
-                            {move || if lang.get().is_en() { "Hosting target: Vercel CDN" } else { "Target hosting: Vercel CDN" }}
+                            {move || copy(lang.get()).meta_hosting}
                         </span>
                     </div>
                 </div>
@@ -157,14 +155,14 @@ pub fn Hero(
                                 <div
                                     class="hero-portrait-placeholder"
                                     role="img"
-                                    aria-label=move || if lang.get().is_en() { "Large profile photo placeholder" } else { "Placeholder foto profil besar" }
+                                    aria-label=move || copy(lang.get()).profile_placeholder_aria
                                 >
                                     <span class="hero-portrait-initials">{monogram}</span>
                                     <span class="hero-portrait-caption">
-                                        {move || if lang.get().is_en() { "[PROFILE PHOTO]" } else { "[FOTO PROFIL]" }}
+                                        {move || copy(lang.get()).profile_photo_caption}
                                     </span>
                                     <span class="hero-portrait-hint">
-                                        {move || if lang.get().is_en() { "Set avatar_url in public/projects.json" } else { "Isi avatar_url di public/projects.json" }}
+                                        {move || copy(lang.get()).profile_photo_hint}
                                     </span>
                                 </div>
                             }.into_any(),
@@ -178,11 +176,11 @@ pub fn Hero(
 
                     <dl class="hero-specs">
                         <div class="hero-spec-item">
-                            <dt>{move || if lang.get().is_en() { "Location" } else { "Lokasi" }}</dt>
+                            <dt>{move || copy(lang.get()).label_location}</dt>
                             <dd>{location}</dd>
                         </div>
                         <div class="hero-spec-item">
-                            <dt>{move || if lang.get().is_en() { "Availability" } else { "Ketersediaan" }}</dt>
+                            <dt>{move || copy(lang.get()).label_availability}</dt>
                             <dd>{availability}</dd>
                         </div>
                     </dl>
@@ -190,13 +188,9 @@ pub fn Hero(
                     <Show when=move || is_placeholder.get()>
                         <p class="hero-notice">
                             <span class="placeholder-note">
-                                {move || if lang.get().is_en() { "Placeholder sample" } else { "Contoh placeholder" }}
+                                {move || copy(lang.get()).placeholder_badge}
                             </span>
-                            {move || if lang.get().is_en() {
-                                " Name, photo, projects, and contact currently use placeholder values; JSON content stays in the language written in public/projects.json."
-                            } else {
-                                " Nama, foto, proyek, dan kontak saat ini memakai penanda sementara."
-                            }}
+                            {move || copy(lang.get()).placeholder_note}
                         </p>
                     </Show>
                 </div>

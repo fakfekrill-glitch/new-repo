@@ -8,6 +8,7 @@ use crate::components::notes::NotesSection;
 use crate::components::project_dialog::ProjectDialog;
 use crate::components::projects::ProjectsSection;
 use crate::components::sakura::SakuraLayer;
+use crate::i18n::{copy, localize_data};
 use crate::models::{
     DialogContent, Lang, LoadState, PortfolioData, Profile, Project, TechnicalNote, ALL_CATEGORY,
 };
@@ -118,6 +119,32 @@ pub fn App() -> impl IntoView {
     let (motion_enabled, _set_motion_enabled) = signal(true);
     let (lang, set_lang) = signal(Lang::Id);
 
+    let localized_state = Memo::new(move |_| match data_state.get() {
+        LoadState::Loaded(data) => LoadState::Loaded(localize_data(&data, lang.get())),
+        LoadState::Loading => LoadState::Loading,
+        LoadState::Error(err) => LoadState::Error(err),
+    });
+
+    let localized_dialog = Signal::derive(move || {
+        let selected = dialog_content.get()?;
+        if let LoadState::Loaded(data) = localized_state.get() {
+            match selected {
+                DialogContent::Project(p) => data
+                    .projects
+                    .into_iter()
+                    .find(|item| item.id == p.id)
+                    .map(DialogContent::Project),
+                DialogContent::Note(n) => data
+                    .notes
+                    .into_iter()
+                    .find(|item| item.id == n.id)
+                    .map(DialogContent::Note),
+            }
+        } else {
+            Some(selected)
+        }
+    });
+
     let load_data = move || {
         set_data_state.set(LoadState::Loading);
         spawn_local(async move {
@@ -143,16 +170,12 @@ pub fn App() -> impl IntoView {
     Effect::new(move |_| {
         let current_lang = lang.get();
         set_document_lang(current_lang.html_lang());
+        set_active_category.set(ALL_CATEGORY.to_string());
         let name = match data_state.get() {
             LoadState::Loaded(data) => data.profile.name,
             _ => "Dalu Raziq Hidayatullah".to_string(),
         };
-        let suffix = if current_lang.is_en() {
-            "POCO X3 Pro Custom Kernel Developer"
-        } else {
-            "Developer Custom Kernel POCO X3 Pro"
-        };
-        set_document_title(&format!("{} | {}", name, suffix));
+        set_document_title(&format!("{} | {}", name, copy(current_lang).title_suffix));
     });
 
     Effect::new(move |_| {
@@ -186,7 +209,7 @@ pub fn App() -> impl IntoView {
     });
 
     let profile = Signal::derive(move || -> Option<Profile> {
-        match data_state.get() {
+        match localized_state.get() {
             LoadState::Loaded(data) => Some(data.profile),
             _ => None,
         }
@@ -206,12 +229,12 @@ pub fn App() -> impl IntoView {
             .unwrap_or_else(|| "DR".to_string())
     });
 
-    let is_placeholder = Signal::derive(move || match data_state.get() {
+    let is_placeholder = Signal::derive(move || match localized_state.get() {
         LoadState::Loaded(data) => data.is_placeholder,
-        _ => true,
+        _ => false,
     });
 
-    let has_notes = Signal::derive(move || match data_state.get() {
+    let has_notes = Signal::derive(move || match localized_state.get() {
         LoadState::Loaded(data) => !data.notes.is_empty(),
         _ => false,
     });
@@ -254,13 +277,15 @@ pub fn App() -> impl IntoView {
         }
     });
 
-    let on_toggle_lang = Callback::new(move |_| {
-        set_lang.update(|current| *current = current.toggle());
+    let on_select_lang = Callback::new(move |next_lang: Lang| {
+        set_lang.set(next_lang);
     });
 
     let on_retry = Callback::new(move |_| {
         load_data();
     });
+
+    let data_signal: Signal<LoadState<PortfolioData>> = localized_state.into();
 
     view! {
         <>
@@ -268,7 +293,7 @@ pub fn App() -> impl IntoView {
 
             <div class="app-shell">
                 <a href="#konten-utama" class="skip-link">
-                    {move || if lang.get().is_en() { "Skip to main content" } else { "Lewati ke konten utama" }}
+                    {move || copy(lang.get()).skip_link}
                 </a>
 
                 <Header
@@ -276,7 +301,7 @@ pub fn App() -> impl IntoView {
                     _monogram=monogram
                     has_notes=has_notes
                     lang=lang
-                    on_toggle_lang=on_toggle_lang
+                    on_select_lang=on_select_lang
                 />
 
                 <main id="konten-utama" tabindex="-1">
@@ -287,7 +312,7 @@ pub fn App() -> impl IntoView {
                         lang=lang
                     />
                     <ProjectsSection
-                        data_state=data_state
+                        data_state=data_signal
                         active_category=active_category
                         set_active_category=set_active_category
                         search_query=search_query
@@ -297,16 +322,16 @@ pub fn App() -> impl IntoView {
                         on_retry=on_retry
                         lang=lang
                     />
-                    <CapabilitiesSection data_state=data_state on_pick_tech=on_pick_tech lang=lang />
-                    <NotesSection data_state=data_state on_select_note=on_select_note lang=lang />
-                    <AboutSection data_state=data_state has_notes=has_notes lang=lang />
+                    <CapabilitiesSection data_state=data_signal on_pick_tech=on_pick_tech lang=lang />
+                    <NotesSection data_state=data_signal on_select_note=on_select_note lang=lang />
+                    <AboutSection data_state=data_signal has_notes=has_notes lang=lang />
                     <ContactSection profile=profile has_notes=has_notes lang=lang />
                 </main>
 
                 <Footer brand_name=brand_name />
 
                 <ProjectDialog
-                    selected=dialog_content
+                    selected=localized_dialog
                     on_close=on_close_dialog
                     on_pick_tech=on_pick_tech
                     lang=lang

@@ -1,3 +1,4 @@
+use crate::i18n::{copy, format_error_summary};
 use crate::models::{is_valid_email, safe_http_url, sanitize_single_line, Lang, Profile};
 use crate::state::{copy_text_to_clipboard, encode_uri_component};
 use leptos::html;
@@ -68,8 +69,10 @@ pub fn ContactSection(
         let next_errors = FormErrors {
             name: name_val.chars().count() < 2 || name_val.chars().count() > MAX_NAME_CHARS,
             email: !is_valid_email(&email_val) || email_val.chars().count() > MAX_EMAIL_CHARS,
-            subject: subject_val.chars().count() < 3 || subject_val.chars().count() > MAX_SUBJECT_CHARS,
-            message: message_val.chars().count() < 10 || message_val.chars().count() > MAX_MESSAGE_CHARS,
+            subject: subject_val.chars().count() < 3
+                || subject_val.chars().count() > MAX_SUBJECT_CHARS,
+            message: message_val.chars().count() < 10
+                || message_val.chars().count() > MAX_MESSAGE_CHARS,
         };
 
         if next_errors.count() > 0 {
@@ -95,17 +98,11 @@ pub fn ContactSection(
         }
 
         set_errors.set(FormErrors::default());
-        let formatted = if lang.get_untracked().is_en() {
-            format!(
-                "Subject: {}\nFrom: {} <{}>\n\n{}",
-                subject_val, name_val, email_val, message_val
-            )
-        } else {
-            format!(
-                "Subjek: {}\nDari: {} <{}>\n\n{}",
-                subject_val, name_val, email_val, message_val
-            )
-        };
+        let c = copy(lang.get_untracked());
+        let formatted = format!(
+            "{}: {}\n{}: {} <{}>\n\n{}",
+            c.draft_subj_label, subject_val, c.draft_from_label, name_val, email_val, message_val
+        );
         set_submitted_draft.set(Some(SubmittedDraft {
             name: name_val,
             email: email_val,
@@ -119,17 +116,10 @@ pub fn ContactSection(
         let Some(content) = submitted_draft.get().map(|d| d.formatted) else {
             return;
         };
-        let is_en = lang.get_untracked().is_en();
+        let copied_msg = copy(lang.get_untracked()).draft_copied;
         spawn_local(async move {
             match copy_text_to_clipboard(&content).await {
-                Ok(()) => set_copy_feedback.set(Some((
-                    true,
-                    if is_en {
-                        "Draft message copied to clipboard.".to_string()
-                    } else {
-                        "Draf pesan berhasil disalin ke clipboard.".to_string()
-                    },
-                ))),
+                Ok(()) => set_copy_feedback.set(Some((true, copied_msg.to_string()))),
                 Err(err) => set_copy_feedback.set(Some((false, err))),
             }
         });
@@ -150,10 +140,12 @@ pub fn ContactSection(
         if !p.email_is_configured || !is_valid_email(&p.email_placeholder) {
             return None;
         }
+        let c = copy(lang.get_untracked());
         let safe_subject = sanitize_single_line(&draft.subject, MAX_SUBJECT_CHARS);
         let subj = encode_uri_component(&safe_subject);
         let body = encode_uri_component(&format!(
-            "Nama: {}\nEmail: {}\n\n{}",
+            "{}: {}\nEmail: {}\n\n{}",
+            c.label_name,
             sanitize_single_line(&draft.name, MAX_NAME_CHARS),
             sanitize_single_line(&draft.email, MAX_EMAIL_CHARS),
             draft.message
@@ -175,14 +167,10 @@ pub fn ContactSection(
                         {move || if has_notes.get() { "05" } else { "04" }}
                     </span>
                     <h2 class="section-title">
-                        {move || if lang.get().is_en() { "Contact" } else { "Kontak" }}
+                        {move || copy(lang.get()).contact_title}
                     </h2>
                     <p class="section-lead">
-                        {move || if lang.get().is_en() {
-                            "Use the form to prepare a message draft. Copy the draft or open it directly in your email app addressed to daluraziq2@gmail.com."
-                        } else {
-                            "Gunakan formulir di samping untuk menyiapkan draf pesan. Salin draf atau buka langsung di aplikasi email ke alamat daluraziq2@gmail.com."
-                        }}
+                        {move || copy(lang.get()).contact_lead}
                     </p>
 
                     <dl class="contact-channels">
@@ -203,23 +191,16 @@ pub fn ContactSection(
                                                         class="inline-action-btn"
                                                         on:click=move |_| {
                                                             let target = email_for_copy.clone();
-                                                            let is_en = lang.get_untracked().is_en();
+                                                            let copied_msg = copy(lang.get_untracked()).email_copied;
                                                             spawn_local(async move {
                                                                 match copy_text_to_clipboard(&target).await {
-                                                                    Ok(()) => set_email_copy_feedback.set(Some((
-                                                                        true,
-                                                                        if is_en {
-                                                                            "Email address copied.".to_string()
-                                                                        } else {
-                                                                            "Alamat email disalin.".to_string()
-                                                                        },
-                                                                    ))),
+                                                                    Ok(()) => set_email_copy_feedback.set(Some((true, copied_msg.to_string()))),
                                                                     Err(err) => set_email_copy_feedback.set(Some((false, err))),
                                                                 }
                                                             });
                                                         }
                                                     >
-                                                        {move || if lang.get().is_en() { "Copy email" } else { "Salin email" }}
+                                                        {move || copy(lang.get()).copy_email}
                                                     </button>
                                                 </div>
                                                 {move || email_copy_feedback.get().map(|(ok, text)| {
@@ -237,7 +218,7 @@ pub fn ContactSection(
                                             {p.email_placeholder}
                                             " "
                                             <span class="placeholder-note">
-                                                {move || if lang.get().is_en() { "Not activated" } else { "Belum diaktifkan" }}
+                                                {move || copy(lang.get()).email_not_active}
                                             </span>
                                         </span>
                                     }.into_any(),
@@ -265,11 +246,7 @@ pub fn ContactSection(
                                     }
                                     None => view! {
                                         <span class="inline-note">
-                                            {move || if lang.get().is_en() {
-                                                "[Not set in public/projects.json]"
-                                            } else {
-                                                "[Belum diisi di public/projects.json]"
-                                            }}
+                                            {move || copy(lang.get()).not_set}
                                         </span>
                                     }.into_any(),
                                 }}
@@ -299,18 +276,7 @@ pub fn ContactSection(
                         (count > 0).then(|| {
                             view! {
                                 <div class="form-feedback form-feedback-error" role="alert">
-                                    <p>
-                                        {move || {
-                                            if lang.get().is_en() {
-                                                format!("{} fields need to be fixed before creating a draft.", count)
-                                            } else {
-                                                format!(
-                                                    "Terdapat {} kolom yang perlu diperbaiki sebelum draf dapat dibuat.",
-                                                    count
-                                                )
-                                            }
-                                        }}
-                                    </p>
+                                    <p>{move || format_error_summary(lang.get(), count)}</p>
                                 </div>
                             }
                         })
@@ -318,7 +284,7 @@ pub fn ContactSection(
 
                     <div class="form-field">
                         <label for="contact-name" class="field-label">
-                            {move || if lang.get().is_en() { "Name" } else { "Nama" }}
+                            {move || copy(lang.get()).label_name}
                         </label>
                         <input
                             id="contact-name"
@@ -327,7 +293,7 @@ pub fn ContactSection(
                             class="text-input"
                             autocomplete="name"
                             maxlength="100"
-                            placeholder=move || if lang.get().is_en() { "Your name" } else { "Nama Anda" }
+                            placeholder=move || copy(lang.get()).placeholder_name
                             prop:value=move || sender_name.get()
                             aria-invalid=move || if errors.get().name { "true" } else { "false" }
                             aria-describedby=move || errors.get().name.then_some("contact-name-error")
@@ -338,11 +304,7 @@ pub fn ContactSection(
                         />
                         {move || errors.get().name.then(|| view! {
                             <p id="contact-name-error" class="field-error" role="alert">
-                                {move || if lang.get().is_en() {
-                                    "Enter a name with at least 2 characters."
-                                } else {
-                                    "Masukkan nama minimal 2 karakter."
-                                }}
+                                {move || copy(lang.get()).err_name}
                             </p>
                         })}
                     </div>
@@ -356,7 +318,7 @@ pub fn ContactSection(
                             class="text-input"
                             autocomplete="email"
                             maxlength="254"
-                            placeholder="email@example.com"
+                            placeholder=move || copy(lang.get()).placeholder_email
                             prop:value=move || sender_email.get()
                             aria-invalid=move || if errors.get().email { "true" } else { "false" }
                             aria-describedby=move || errors.get().email.then_some("contact-email-error")
@@ -367,18 +329,14 @@ pub fn ContactSection(
                         />
                         {move || errors.get().email.then(|| view! {
                             <p id="contact-email-error" class="field-error" role="alert">
-                                {move || if lang.get().is_en() {
-                                    "Enter a valid email address (example: name@domain.com)."
-                                } else {
-                                    "Masukkan alamat email yang valid (contoh: nama@domain.com)."
-                                }}
+                                {move || copy(lang.get()).err_email}
                             </p>
                         })}
                     </div>
 
                     <div class="form-field">
                         <label for="contact-subject" class="field-label">
-                            {move || if lang.get().is_en() { "Subject" } else { "Subjek" }}
+                            {move || copy(lang.get()).label_subject}
                         </label>
                         <input
                             id="contact-subject"
@@ -386,7 +344,7 @@ pub fn ContactSection(
                             type="text"
                             class="text-input"
                             maxlength="150"
-                            placeholder=move || if lang.get().is_en() { "Discussion or collaboration topic" } else { "Topik diskusi atau kolaborasi" }
+                            placeholder=move || copy(lang.get()).placeholder_subject
                             prop:value=move || subject.get()
                             aria-invalid=move || if errors.get().subject { "true" } else { "false" }
                             aria-describedby=move || errors.get().subject.then_some("contact-subject-error")
@@ -397,29 +355,21 @@ pub fn ContactSection(
                         />
                         {move || errors.get().subject.then(|| view! {
                             <p id="contact-subject-error" class="field-error" role="alert">
-                                {move || if lang.get().is_en() {
-                                    "Enter a subject with at least 3 characters."
-                                } else {
-                                    "Masukkan subjek minimal 3 karakter."
-                                }}
+                                {move || copy(lang.get()).err_subject}
                             </p>
                         })}
                     </div>
 
                     <div class="form-field">
                         <label for="contact-message" class="field-label">
-                            {move || if lang.get().is_en() { "Message" } else { "Pesan" }}
+                            {move || copy(lang.get()).label_message}
                         </label>
                         <textarea
                             id="contact-message"
                             node_ref=message_ref
                             class="text-area"
                             maxlength="2000"
-                            placeholder=move || if lang.get().is_en() {
-                                "Write project details, timeline, or your question here..."
-                            } else {
-                                "Tulis rincian proyek, jadwal, atau pertanyaan Anda di sini..."
-                            }
+                            placeholder=move || copy(lang.get()).placeholder_message
                             prop:value=move || message.get()
                             aria-invalid=move || if errors.get().message { "true" } else { "false" }
                             aria-describedby=move || errors.get().message.then_some("contact-message-error")
@@ -430,21 +380,17 @@ pub fn ContactSection(
                         ></textarea>
                         {move || errors.get().message.then(|| view! {
                             <p id="contact-message-error" class="field-error" role="alert">
-                                {move || if lang.get().is_en() {
-                                    "Write a message with at least 10 characters."
-                                } else {
-                                    "Tuliskan isi pesan minimal 10 karakter."
-                                }}
+                                {move || copy(lang.get()).err_message}
                             </p>
                         })}
                     </div>
 
                     <div class="feedback-actions">
                         <button type="submit" class="btn btn-primary">
-                            {move || if lang.get().is_en() { "Prepare draft message" } else { "Siapkan draf pesan" }}
+                            {move || copy(lang.get()).submit_draft}
                         </button>
                         <button type="button" class="btn btn-ghost" on:click=on_reset_form>
-                            {move || if lang.get().is_en() { "Clear" } else { "Kosongkan" }}
+                            {move || copy(lang.get()).clear_form}
                         </button>
                     </div>
 
@@ -453,14 +399,10 @@ pub fn ContactSection(
                         view! {
                             <div class="form-feedback form-feedback-success" aria-live="polite">
                                 <p class="feedback-heading">
-                                    {move || if lang.get().is_en() { "Draft ready to send" } else { "Draf siap dikirim" }}
+                                    {move || copy(lang.get()).draft_heading}
                                 </p>
                                 <p class="inline-note">
-                                    {move || if lang.get().is_en() {
-                                        "This form does not send email automatically from a server. Copy the draft below or open it in your email app."
-                                    } else {
-                                        "Formulir ini tidak mengirim email otomatis dari server. Salin draf berikut atau buka langsung di aplikasi email."
-                                    }}
+                                    {move || copy(lang.get()).draft_note}
                                 </p>
                                 <pre class="draft-preview">{draft.formatted}</pre>
                                 <div class="feedback-actions">
@@ -469,12 +411,12 @@ pub fn ContactSection(
                                         class="btn btn-secondary"
                                         on:click=on_copy_draft
                                     >
-                                        {move || if lang.get().is_en() { "Copy draft message" } else { "Salin draf pesan" }}
+                                        {move || copy(lang.get()).copy_draft}
                                     </button>
                                     {mailto.map(|href| {
                                         view! {
                                             <a href=href class="btn btn-primary">
-                                                {move || if lang.get().is_en() { "Open in email app" } else { "Buka di aplikasi email" }}
+                                                {move || copy(lang.get()).open_mail_app}
                                             </a>
                                         }
                                     })}

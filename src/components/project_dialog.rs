@@ -1,4 +1,5 @@
 use crate::components::icons::IconClose;
+use crate::i18n::copy;
 use crate::models::{safe_http_url, safe_media_url, DialogContent, Lang};
 use crate::state::{build_deep_link_url, copy_text_to_clipboard};
 use leptos::html;
@@ -8,7 +9,7 @@ use wasm_bindgen::JsCast;
 
 #[component]
 pub fn ProjectDialog(
-    selected: ReadSignal<Option<DialogContent>>,
+    selected: Signal<Option<DialogContent>>,
     on_close: Callback<()>,
     on_pick_tech: Callback<String>,
     lang: ReadSignal<Lang>,
@@ -32,17 +33,10 @@ pub fn ProjectDialog(
 
     let copy_share_link = move |hash: String| {
         let full_url = build_deep_link_url(&hash).unwrap_or(hash);
-        let is_en = lang.get_untracked().is_en();
+        let copied_msg = copy(lang.get_untracked()).dialog_link_copied;
         spawn_local(async move {
             match copy_text_to_clipboard(&full_url).await {
-                Ok(()) => set_link_copy_status.set(Some((
-                    true,
-                    if is_en {
-                        "Link copied.".to_string()
-                    } else {
-                        "Tautan disalin.".to_string()
-                    },
-                ))),
+                Ok(()) => set_link_copy_status.set(Some((true, copied_msg.to_string()))),
                 Err(err) => set_link_copy_status.set(Some((false, err))),
             }
         });
@@ -82,9 +76,7 @@ pub fn ProjectDialog(
                     let repo = safe_http_url(&project.repo_url);
                     let demo = safe_http_url(&project.demo_url);
                     let media_url = safe_media_url(&project.image_url);
-                    let media_alt = project
-                        .image_alt
-                        .unwrap_or_else(|| format!("Tampilan {}", project.title));
+                    let media_alt = project.image_alt.unwrap_or_else(|| project.title.clone());
                     let has_links = repo.is_some() || demo.is_some();
 
                     Some(view! {
@@ -106,7 +98,7 @@ pub fn ProjectDialog(
                                 <button
                                     type="button"
                                     class="icon-btn"
-                                    aria-label=move || if lang.get().is_en() { "Close project details" } else { "Tutup detail proyek" }
+                                    aria-label=move || copy(lang.get()).dialog_close_project_aria
                                     on:click=close_now
                                 >
                                     <IconClose />
@@ -131,19 +123,19 @@ pub fn ProjectDialog(
 
                             <dl class="dialog-details">
                                 <div class="dialog-section">
-                                    <dt>{move || if lang.get().is_en() { "Role" } else { "Peran" }}</dt>
+                                    <dt>{move || copy(lang.get()).dialog_role}</dt>
                                     <dd>{project.role}</dd>
                                 </div>
                                 <div class="dialog-section">
-                                    <dt>{move || if lang.get().is_en() { "Problem" } else { "Masalah" }}</dt>
+                                    <dt>{move || copy(lang.get()).dialog_problem}</dt>
                                     <dd>{project.problem}</dd>
                                 </div>
                                 <div class="dialog-section">
-                                    <dt>{move || if lang.get().is_en() { "Technical approach" } else { "Pendekatan teknis" }}</dt>
+                                    <dt>{move || copy(lang.get()).dialog_approach}</dt>
                                     <dd>{project.approach}</dd>
                                 </div>
                                 <div class="dialog-section">
-                                    <dt>{move || if lang.get().is_en() { "Outcome" } else { "Hasil" }}</dt>
+                                    <dt>{move || copy(lang.get()).dialog_outcome}</dt>
                                     <dd>{project.outcome}</dd>
                                 </div>
                             </dl>
@@ -151,7 +143,7 @@ pub fn ProjectDialog(
                             <div>
                                 <ul
                                     class="tag-list"
-                                    aria-label=move || if lang.get().is_en() { "Technology stack" } else { "Daftar teknologi" }
+                                    aria-label=move || copy(lang.get()).stack_aria
                                 >
                                     {project
                                         .stack
@@ -163,14 +155,13 @@ pub fn ProjectDialog(
                                                     <li class="tech-tag">{tech_label}</li>
                                                 }.into_any()
                                             } else {
-                                                let title_id = format!("Saring proyek dengan {}", tech_label);
-                                                let title_en = format!("Filter projects with {}", tech_label);
+                                                let tech_for_title = tech_label.clone();
                                                 view! {
                                                     <li>
                                                         <button
                                                             type="button"
                                                             class="tech-tag tech-tag-btn"
-                                                            title=move || if lang.get().is_en() { title_en.clone() } else { title_id.clone() }
+                                                            title=move || format!("{}{}", copy(lang.get()).tech_filter_prefix, tech_for_title)
                                                             on:click=move |_| on_pick_tech.run(item.clone())
                                                         >
                                                             {tech_label}
@@ -193,7 +184,7 @@ pub fn ProjectDialog(
                                                 rel="noopener noreferrer"
                                                 class="btn btn-secondary"
                                             >
-                                                {move || if lang.get().is_en() { "Open repository ↗" } else { "Buka repositori ↗" }}
+                                                {move || copy(lang.get()).dialog_open_repo}
                                             </a>
                                         }
                                     })}
@@ -205,18 +196,14 @@ pub fn ProjectDialog(
                                                 rel="noopener noreferrer"
                                                 class="btn btn-primary"
                                             >
-                                                {move || if lang.get().is_en() { "Open demo ↗" } else { "Buka demo ↗" }}
+                                                {move || copy(lang.get()).dialog_open_demo}
                                             </a>
                                         }
                                     })}
                                     {(!has_links).then(|| {
                                         view! {
                                             <span class="inline-note">
-                                                {move || if lang.get().is_en() {
-                                                    "Repository and demo links are not set yet in public/projects.json."
-                                                } else {
-                                                    "Tautan repositori dan demo belum diisi di public/projects.json."
-                                                }}
+                                                {move || copy(lang.get()).dialog_no_links}
                                             </span>
                                         }
                                     })}
@@ -228,14 +215,14 @@ pub fn ProjectDialog(
                                         class="btn btn-secondary"
                                         on:click=move |_| copy_share_link(project_hash.clone())
                                     >
-                                        {move || if lang.get().is_en() { "Copy link" } else { "Salin tautan" }}
+                                        {move || copy(lang.get()).dialog_copy_link}
                                     </button>
                                     <button
                                         type="button"
                                         class="btn btn-ghost"
                                         on:click=close_now
                                     >
-                                        {move || if lang.get().is_en() { "Close" } else { "Tutup" }}
+                                        {move || copy(lang.get()).close}
                                     </button>
                                 </div>
                             </div>
@@ -275,7 +262,7 @@ pub fn ProjectDialog(
                                 <button
                                     type="button"
                                     class="icon-btn"
-                                    aria-label=move || if lang.get().is_en() { "Close technical note" } else { "Tutup catatan teknis" }
+                                    aria-label=move || copy(lang.get()).dialog_close_note_aria
                                     on:click=close_now
                                 >
                                     <IconClose />
@@ -306,18 +293,14 @@ pub fn ProjectDialog(
                                                 rel="noopener noreferrer"
                                                 class="btn btn-primary"
                                             >
-                                                {move || if lang.get().is_en() { "Read full article ↗" } else { "Baca selengkapnya ↗" }}
+                                                {move || copy(lang.get()).dialog_read_article}
                                             </a>
                                         }
                                     })}
                                     {(!has_url).then(|| {
                                         view! {
                                             <span class="inline-note">
-                                                {move || if lang.get().is_en() {
-                                                    "External article URL is not set yet in public/projects.json."
-                                                } else {
-                                                    "Tautan artikel eksternal belum diisi di public/projects.json."
-                                                }}
+                                                {move || copy(lang.get()).dialog_no_article_link}
                                             </span>
                                         }
                                     })}
@@ -329,14 +312,14 @@ pub fn ProjectDialog(
                                         class="btn btn-secondary"
                                         on:click=move |_| copy_share_link(note_hash.clone())
                                     >
-                                        {move || if lang.get().is_en() { "Copy link" } else { "Salin tautan" }}
+                                        {move || copy(lang.get()).dialog_copy_link}
                                     </button>
                                     <button
                                         type="button"
                                         class="btn btn-ghost"
                                         on:click=close_now
                                     >
-                                        {move || if lang.get().is_en() { "Close" } else { "Tutup" }}
+                                        {move || copy(lang.get()).close}
                                     </button>
                                 </div>
                             </div>

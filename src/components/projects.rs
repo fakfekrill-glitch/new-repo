@@ -1,3 +1,4 @@
+use crate::i18n::{copy, format_count};
 use crate::models::{safe_media_url, Lang, LoadState, PortfolioData, Project, ALL_CATEGORY};
 use leptos::ev;
 use leptos::html;
@@ -6,7 +7,7 @@ use wasm_bindgen::JsCast;
 
 #[component]
 pub fn ProjectsSection(
-    data_state: ReadSignal<LoadState<PortfolioData>>,
+    data_state: Signal<LoadState<PortfolioData>>,
     active_category: ReadSignal<String>,
     set_active_category: WriteSignal<String>,
     search_query: ReadSignal<String>,
@@ -110,14 +111,10 @@ pub fn ProjectsSection(
                 <div class="section-head">
                     <span class="section-index">"01"</span>
                     <h2 class="section-title">
-                        {move || if lang.get().is_en() { "Selected Work" } else { "Daftar Proyek" }}
+                        {move || copy(lang.get()).projects_title}
                     </h2>
                     <p class="section-lead">
-                        {move || if lang.get().is_en() {
-                            "Filter by category, search keywords, or click a technology tag to narrow results. Select any project to open problem context, technical approach, and available links."
-                        } else {
-                            "Pilih kategori, ketik kata kunci, atau klik tag teknologi untuk menyaring karya. Klik salah satu proyek untuk membuka ringkasan masalah, pendekatan teknis, dan tautan yang tersedia."
-                        }}
+                        {move || copy(lang.get()).projects_lead}
                     </p>
                 </div>
 
@@ -125,21 +122,17 @@ pub fn ProjectsSection(
                     LoadState::Loading => view! {
                         <div class="state-panel" role="status" aria-live="polite">
                             <p class="state-title">
-                                {move || if lang.get().is_en() { "Loading projects" } else { "Memuat daftar proyek" }}
+                                {move || copy(lang.get()).projects_loading_title}
                             </p>
                             <p class="state-desc">
-                                {move || if lang.get().is_en() {
-                                    "Fetching the latest data from /projects.json."
-                                } else {
-                                    "Aplikasi sedang mengambil data terbaru dari /projects.json."
-                                }}
+                                {move || copy(lang.get()).projects_loading_desc}
                             </p>
                         </div>
                     }.into_any(),
                     LoadState::Error(message) => view! {
                         <div class="state-panel state-panel-error" role="alert">
                             <p class="state-title">
-                                {move || if lang.get().is_en() { "Failed to load project data" } else { "Gagal memuat data proyek" }}
+                                {move || copy(lang.get()).projects_error_title}
                             </p>
                             <p class="state-desc">{message}</p>
                             <button
@@ -147,7 +140,7 @@ pub fn ProjectsSection(
                                 class="btn btn-secondary"
                                 on:click=move |_| on_retry.run(())
                             >
-                                {move || if lang.get().is_en() { "Try again" } else { "Coba muat ulang" }}
+                                {move || copy(lang.get()).retry}
                             </button>
                         </div>
                     }.into_any(),
@@ -157,7 +150,7 @@ pub fn ProjectsSection(
                                 <div
                                     class="filter-group"
                                     role="group"
-                                    aria-label=move || if lang.get().is_en() { "Filter projects by category" } else { "Filter kategori proyek" }
+                                    aria-label=move || copy(lang.get()).filter_aria
                                 >
                                     {move || {
                                         categories
@@ -184,11 +177,7 @@ pub fn ProjectsSection(
                                                     >
                                                         {move || {
                                                             if cat_for_label == ALL_CATEGORY {
-                                                                if lang.get().is_en() {
-                                                                    "All".to_string()
-                                                                } else {
-                                                                    "Semua".to_string()
-                                                                }
+                                                                copy(lang.get()).filter_all.to_string()
                                                             } else {
                                                                 cat_for_label.clone()
                                                             }
@@ -202,9 +191,7 @@ pub fn ProjectsSection(
 
                                 <div class="search-field">
                                     <label for="project-search" class="field-label search-label-row">
-                                        <span>
-                                            {move || if lang.get().is_en() { "Search projects or stack" } else { "Cari proyek atau teknologi" }}
-                                        </span>
+                                        <span>{move || copy(lang.get()).search_label}</span>
                                         <kbd class="kbd-hint" aria-hidden="true">"/"</kbd>
                                     </label>
                                     <input
@@ -214,7 +201,7 @@ pub fn ProjectsSection(
                                         class="text-input"
                                         maxlength="120"
                                         aria-keyshortcuts="/ Control+k"
-                                        placeholder=move || if lang.get().is_en() { "Example: KernelSU, WebUI, C" } else { "Contoh: KernelSU, WebUI, C" }
+                                        placeholder=move || copy(lang.get()).search_placeholder
                                         prop:value=move || search_query.get()
                                         on:input=move |ev| {
                                             set_search_query.set(event_target_value(&ev));
@@ -230,15 +217,7 @@ pub fn ProjectsSection(
                             </div>
 
                             <p class="results-count" role="status" aria-live="polite">
-                                {move || {
-                                    let shown = filtered_projects.get().len();
-                                    let total = total_projects.get();
-                                    if lang.get().is_en() {
-                                        format!("Showing {} of {} projects", shown, total)
-                                    } else {
-                                        format!("Menampilkan {} dari {} proyek", shown, total)
-                                    }
-                                }}
+                                {move || format_count(lang.get(), filtered_projects.get().len(), total_projects.get())}
                             </p>
 
                             {move || {
@@ -247,21 +226,17 @@ pub fn ProjectsSection(
                                     return view! {
                                         <div class="state-panel" role="status" aria-live="polite">
                                             <p class="state-title">
-                                                {move || if lang.get().is_en() { "No projects in data file yet" } else { "Belum ada proyek di berkas data" }}
+                                                {move || copy(lang.get()).empty_data_title}
                                             </p>
                                             <p class="state-desc">
-                                                {move || if lang.get().is_en() {
-                                                    "Add at least one entry to the projects array in public/projects.json, then reload."
-                                                } else {
-                                                    "Tambahkan minimal satu objek proyek pada array projects di public/projects.json lalu muat ulang halaman."
-                                                }}
+                                                {move || copy(lang.get()).empty_data_desc}
                                             </p>
                                             <button
                                                 type="button"
                                                 class="btn btn-secondary"
                                                 on:click=move |_| on_retry.run(())
                                             >
-                                                {move || if lang.get().is_en() { "Reload data" } else { "Muat ulang data" }}
+                                                {move || copy(lang.get()).reload_data}
                                             </button>
                                         </div>
                                     }.into_any();
@@ -271,21 +246,17 @@ pub fn ProjectsSection(
                                     return view! {
                                         <div class="state-panel" role="status" aria-live="polite">
                                             <p class="state-title">
-                                                {move || if lang.get().is_en() { "No matching projects" } else { "Tidak ada proyek yang cocok" }}
+                                                {move || copy(lang.get()).empty_filter_title}
                                             </p>
                                             <p class="state-desc">
-                                                {move || if lang.get().is_en() {
-                                                    "The current category and search term returned no results. Reset filters to view all entries."
-                                                } else {
-                                                    "Kombinasi kategori dan kata kunci saat ini tidak menghasilkan proyek. Reset filter untuk menampilkan kembali semua entri."
-                                                }}
+                                                {move || copy(lang.get()).empty_filter_desc}
                                             </p>
                                             <button
                                                 type="button"
                                                 class="btn btn-secondary"
                                                 on:click=reset_filters
                                             >
-                                                {move || if lang.get().is_en() { "Reset filters" } else { "Reset filter" }}
+                                                {move || copy(lang.get()).reset_filters}
                                             </button>
                                         </div>
                                     }.into_any();
@@ -309,7 +280,7 @@ pub fn ProjectsSection(
                                             let media_alt = project
                                                 .image_alt
                                                 .clone()
-                                                .unwrap_or_else(|| format!("Tampilan {}", project.title));
+                                                .unwrap_or_else(|| project.title.clone());
                                             view! {
                                                 <article class="featured-project interactive-surface" data-project-id=project.id.clone()>
                                                     <div class="featured-body">
@@ -342,7 +313,7 @@ pub fn ProjectsSection(
                                                     <div class="featured-aside">
                                                         <ul
                                                             class="tag-list"
-                                                            aria-label=move || if lang.get().is_en() { "Project stack" } else { "Teknologi proyek" }
+                                                            aria-label=move || copy(lang.get()).stack_aria
                                                         >
                                                             {project
                                                                 .stack
@@ -355,14 +326,13 @@ pub fn ProjectsSection(
                                                                             <li class="tech-tag">{tech_label}</li>
                                                                         }.into_any()
                                                                     } else {
-                                                                        let title_id = format!("Saring proyek dengan {}", tech_label);
-                                                                        let title_en = format!("Filter projects with {}", tech_label);
+                                                                        let tech_for_title = tech_label.clone();
                                                                         view! {
                                                                             <li>
                                                                                 <button
                                                                                     type="button"
                                                                                     class="tech-tag tech-tag-btn"
-                                                                                    title=move || if lang.get().is_en() { title_en.clone() } else { title_id.clone() }
+                                                                                    title=move || format!("{}{}", copy(lang.get()).tech_filter_prefix, tech_for_title)
                                                                                     on:click=move |_| on_pick_tech.run(tech_val.clone())
                                                                                 >
                                                                                     {tech_label}
@@ -379,7 +349,7 @@ pub fn ProjectsSection(
                                                                 class="btn btn-primary"
                                                                 on:click=move |_| on_select_project.run(p_click.clone())
                                                             >
-                                                                {move || if lang.get().is_en() { "Read project summary" } else { "Baca ringkasan proyek" }}
+                                                                {move || copy(lang.get()).read_summary}
                                                             </button>
                                                         </div>
                                                     </div>
@@ -415,7 +385,7 @@ pub fn ProjectsSection(
                                                                             class="btn btn-secondary"
                                                                             on:click=move |_| on_select_project.run(p_click.clone())
                                                                         >
-                                                                            {move || if lang.get().is_en() { "View details" } else { "Lihat detail" }}
+                                                                            {move || copy(lang.get()).view_details}
                                                                         </button>
                                                                     </div>
                                                                 </li>

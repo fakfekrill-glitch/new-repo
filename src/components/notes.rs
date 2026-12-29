@@ -1,9 +1,10 @@
+use crate::i18n::copy;
 use crate::models::{Lang, LoadState, PortfolioData, TechnicalNote};
 use leptos::prelude::*;
 
 #[component]
 pub fn NotesSection(
-    data_state: ReadSignal<LoadState<PortfolioData>>,
+    data_state: Signal<LoadState<PortfolioData>>,
     on_select_note: Callback<TechnicalNote>,
     lang: ReadSignal<Lang>,
 ) -> impl IntoView {
@@ -18,16 +19,8 @@ pub fn NotesSection(
                 <div class="container">
                     <div class="section-head">
                         <span class="section-index">"03"</span>
-                        <h2 class="section-title">
-                            {move || if lang.get().is_en() { "Technical Notes" } else { "Catatan Teknis" }}
-                        </h2>
-                        <p class="section-lead">
-                            {move || if lang.get().is_en() {
-                                "Working notes covering POCO X3 Pro custom kernel builds, safe testing workflows, and KernelSU WebUI control design."
-                            } else {
-                                "Catatan kerja seputar build dan pengujian aman custom kernel POCO X3 Pro serta perancangan WebUI kontrol berbasis KernelSU."
-                            }}
-                        </p>
+                        <h2 class="section-title">{move || copy(lang.get()).notes_title}</h2>
+                        <p class="section-lead">{move || copy(lang.get()).notes_lead}</p>
                     </div>
 
                     <ul class="notes-list">
@@ -59,7 +52,7 @@ pub fn NotesSection(
                                                     class="btn btn-secondary"
                                                     on:click=move |_| on_select_note.run(note_click.clone())
                                                 >
-                                                    {move || if lang.get().is_en() { "Read note" } else { "Baca catatan" }}
+                                                    {move || copy(lang.get()).read_note}
                                                 </button>
                                             </div>
                                         </li>
