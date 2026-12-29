@@ -1,22 +1,40 @@
-# Halo, bot atau manusia penasaran yang membuka /robots.txt.
+#      /\_____/\
+#     /  ^   ^  \
+#    ( ==  w  == )   [ID] halo, ketemu rubah penjaga web ini.
+#     )         (    [EN] hey, you found the fox guarding this site.
+#    (  )     (  )
+#   (__(__)_(__)__)__/)
 #
-#    /\_/\
-#   ( o.o )  <- bukan bug, ini rubah penjaga kanal
-#    > ^ <
+# [ID]
+# Nyari secret, API key, atau boot.img rahasia? Kosong kok.
+# Web ini cuma HTML + Rust/WASM statis di Vercel, nggak pakai backend
+# ataupun database.
 #
-# Kalau kamu nyasar ke sini buat nyari secret, API key, atau boot.img rahasia:
-# tidak ada apa-apa di sini. Situs ini cuma HTML + WASM statis.
-# Kalau mau lihat custom kernel POCO X3 Pro atau WebUI KSU:
+# Kalau lagi ngulik custom kernel POCO X3 Pro atau WebUI KernelSU,
+# mampir aja ke repo ini:
 # https://github.com/fakfekrill-glitch/xiaomi_sm8150_kernel_e404_modified
 #
-# Semoga build kernel kamu hari ini boot tanpa bootloop.
+# Jangan lupa backup boot.img dulu sebelum nge-flash.
+# Semoga build hari ini lancar, nggak pake acara bootloop.
+#
+# [EN]
+# Looking for secrets, API keys, or a hidden boot.img? Nothing here.
+# This site is just static HTML + Rust/WASM on Vercel, with no backend
+# and no database.
+#
+# If you're into POCO X3 Pro custom kernels or a KernelSU WebUI,
+# feel free to check out the repo:
+# https://github.com/fakfekrill-glitch/xiaomi_sm8150_kernel_e404_modified
+#
+# Back up boot.img before you flash anything.
+# Hope your next build boots cleanly on the first try.
 
 User-agent: *
 Allow: /
 Disallow: /404.html
 Disallow: /projects.json
 
-# Kurangi scraping otomatis korpus AI (opsional, bot patuh saja).
+# AI crawler opt-out (only respected by compliant bots).
 User-agent: GPTBot
 Disallow: /
 
@@ -29,5 +47,4 @@ Disallow: /
 User-agent: ClaudeBot
 Disallow: /
 
-# Aktifkan setelah domain produksi terpasang (ganti dengan domain asli):
-# Sitemap: https://domain-asli-kamu.tld/sitemap.xml
+Sitemap: https://daluraziq-dev.vercel.app/sitemap.xml
