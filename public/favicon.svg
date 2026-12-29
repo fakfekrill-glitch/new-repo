@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Logo rubah Shiba imut">
+  <defs>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f2a272"/>
+      <stop offset="100%" stop-color="#d87344"/>
+    </linearGradient>
+    <linearGradient id="ear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e38252"/>
+      <stop offset="100%" stop-color="#b95830"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="3" y="3" width="122" height="122" rx="28" fill="#0c1322"/>
+  <rect x="3" y="3" width="122" height="122" rx="28" fill="none" stroke="#f4b088" stroke-opacity="0.88" stroke-width="3"/>
+
+  <g>
+    <path d="M26 57 L24 23 Q24 14 33 19 L55 34 Z" fill="url(#ear)"/>
+    <path d="M31 50 L30 28 Q30 24 34 26 L48 36 Z" fill="#fceee4"/>
+
+    <path d="M102 57 L104 23 Q104 14 95 19 L73 34 Z" fill="url(#ear)"/>
+    <path d="M97 50 L98 28 Q98 24 94 26 L80 36 Z" fill="#fceee4"/>
+  </g>
+
+  <path d="M64 31 C86 31 102 45 104 67 C106 83 96 99 78 103 C70 105 58 105 50 103 C32 99 22 83 24 67 C26 45 42 31 64 31 Z" fill="url(#fur)"/>
+
+  <path d="M64 68 C73 68 79 60 89 60 C99 60 104 71 102 82 C98 96 84 104 64 104 C44 104 30 96 26 82 C24 71 29 60 39 60 C49 60 55 68 64 68 Z" fill="#fcf5ee"/>
+
+  <ellipse cx="48" cy="54" rx="4.6" ry="3.2" fill="#fcf3ea" transform="rotate(-14 48 54)"/>
+  <ellipse cx="80" cy="54" rx="4.6" ry="3.2" fill="#fcf3ea" transform="rotate(14 80 54)"/>
+
+  <ellipse cx="36" cy="81" rx="6.8" ry="4.1" fill="#e69ab2" opacity="0.58"/>
+  <ellipse cx="92" cy="81" rx="6.8" ry="4.1" fill="#e69ab2" opacity="0.58"/>
+
+  <circle cx="46.5" cy="70" r="6.2" fill="#141b29"/>
+  <circle cx="48.5" cy="67.7" r="2.2" fill="#ffffff"/>
+  <circle cx="44.8" cy="72" r="1.0" fill="#ffffff" opacity="0.72"/>
+
+  <circle cx="81.5" cy="70" r="6.2" fill="#141b29"/>
+  <circle cx="83.5" cy="67.7" r="2.2" fill="#ffffff"/>
+  <circle cx="79.8" cy="72" r="1.0" fill="#ffffff" opacity="0.72"/>
+
+  <path d="M58.5 76.5 Q64 73.5 69.5 76.5 Q67.8 81.8 64 82.4 Q60.2 81.8 58.5 76.5 Z" fill="#1b2335"/>
+  <ellipse cx="62.6" cy="76.7" rx="2.0" ry="0.95" fill="#ffffff" opacity="0.45"/>
+
+  <path d="M64 82.4 L64 85.4 M55.8 86.4 Q59.6 90.2 64 85.4 Q68.4 90.2 72.2 86.4" fill="none" stroke="#1b2335" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g transform="translate(98 32) rotate(16) scale(0.88)">
+    <circle cx="0" cy="-6.8" r="4.8" fill="#f1bfd0"/>
+    <circle cx="6.5" cy="-2.1" r="4.8" fill="#e7a6bc"/>
+    <circle cx="4.0" cy="5.5" r="4.8" fill="#e7a6bc"/>
+    <circle cx="-4.0" cy="5.5" r="4.8" fill="#f1bfd0"/>
+    <circle cx="-6.5" cy="-2.1" r="4.8" fill="#f1bfd0"/>
+    <circle cx="0" cy="0" r="2.7" fill="#f4b088"/>
+  </g>
+</svg>

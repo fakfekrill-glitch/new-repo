@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Ganti URL domain setelah situs di-deploy ke Vercel.
+Sitemap: https://domain-anda.example/sitemap.xml

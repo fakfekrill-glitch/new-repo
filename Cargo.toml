@@ -1,0 +1,43 @@
+[package]
+name = "rust-portfolio-vercel"
+version = "0.1.0"
+edition = "2021"
+description = "Portofolio web berbasis Rust (Leptos CSR ke WebAssembly) siap deploy statis di Vercel"
+
+[dependencies]
+leptos = { version = "0.8", features = ["csr"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+console_error_panic_hook = "0.1"
+web-sys = { version = "0.3", features = [
+    "Window",
+    "Document",
+    "DomRect",
+    "DomTokenList",
+    "Element",
+    "HtmlElement",
+    "HtmlButtonElement",
+    "HtmlDialogElement",
+    "HtmlInputElement",
+    "HtmlTextAreaElement",
+    "Response",
+    "Navigator",
+    "KeyboardEvent",
+    "MouseEvent",
+    "PointerEvent",
+    "SubmitEvent",
+    "Event",
+    "EventTarget",
+    "History",
+    "Location",
+    "console",
+] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
