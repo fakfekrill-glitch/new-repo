@@ -1,4 +1,5 @@
 pub mod about;
+pub mod banner_video;
 pub mod capabilities;
 pub mod contact;
 pub mod footer;

@@ -40,8 +40,11 @@
       "repo_url": "https://github.com/fakfekrill-glitch/xiaomi_sm8150_kernel_e404_modified",
       "releases_url": "https://github.com/fakfekrill-glitch/xiaomi_sm8150_kernel_e404_modified/releases",
       "demo_url": null,
-      "image_url": null,
-      "image_alt": null
+      "image_url": "/bakasu-kernel-preview.webp",
+      "image_alt": "Tampilan BakaSU pada POCO X3 Pro dengan kernel 4.19.404-g30426637, Android 16, SuSFS v2.4.0, dan SELinux Enforcing",
+      "video_url": "/e404-banner.mp4",
+      "poster_url": "/e404-banner-poster.webp",
+      "video_alt": "Banner animasi E404 Kernel untuk POCO X3 Pro (vayu)"
     },
     {
       "id": "webui-control-ksu",
@@ -60,8 +63,8 @@
       "repo_url": "https://github.com/fakfekrill-glitch/xiaomi_sm8150_kernel_e404_modified",
       "releases_url": "https://github.com/fakfekrill-glitch/xiaomi_sm8150_kernel_e404_modified/releases",
       "demo_url": null,
-      "image_url": null,
-      "image_alt": null
+      "image_url": "/webui-ksu-preview.webp",
+      "image_alt": "Tampilan panel WebUI E404 Kernel R8 pada POCO X3 Pro (vayu) dengan tombol aksi serta pantauan CPU dan GPU"
     }
   ],
   "capabilities": [

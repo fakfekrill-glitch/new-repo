@@ -67,6 +67,12 @@ pub struct Project {
     pub image_url: Option<String>,
     #[serde(default)]
     pub image_alt: Option<String>,
+    #[serde(default)]
+    pub video_url: Option<String>,
+    #[serde(default)]
+    pub poster_url: Option<String>,
+    #[serde(default)]
+    pub video_alt: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

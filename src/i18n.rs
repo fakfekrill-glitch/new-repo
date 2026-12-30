@@ -115,6 +115,10 @@ pub struct UiCopy {
     pub dialog_copy_link: &'static str,
     pub dialog_link_copied: &'static str,
     pub active_label: &'static str,
+    pub video_pause: &'static str,
+    pub video_play: &'static str,
+    pub video_pause_aria: &'static str,
+    pub video_play_aria: &'static str,
 }
 
 pub fn copy(lang: Lang) -> &'static UiCopy {
@@ -299,6 +303,10 @@ const COPY_ID: UiCopy = UiCopy {
     dialog_copy_link: "Salin tautan",
     dialog_link_copied: "Tautan disalin.",
     active_label: "Aktif",
+    video_pause: "Jeda",
+    video_play: "Putar",
+    video_pause_aria: "Jeda video banner",
+    video_play_aria: "Putar video banner",
 };
 
 const COPY_EN: UiCopy = UiCopy {
@@ -415,6 +423,10 @@ const COPY_EN: UiCopy = UiCopy {
     dialog_copy_link: "Copy link",
     dialog_link_copied: "Link copied.",
     active_label: "Active",
+    video_pause: "Pause",
+    video_play: "Play",
+    video_pause_aria: "Pause banner video",
+    video_play_aria: "Play banner video",
 };
 
 const COPY_JA: UiCopy = UiCopy {
@@ -531,6 +543,10 @@ const COPY_JA: UiCopy = UiCopy {
     dialog_copy_link: "リンクをコピー",
     dialog_link_copied: "リンクをコピーしました。",
     active_label: "継続中",
+    video_pause: "一時停止",
+    video_play: "再生",
+    video_pause_aria: "バナー動画を一時停止",
+    video_play_aria: "バナー動画を再生",
 };
 
 const COPY_ZH: UiCopy = UiCopy {
@@ -647,6 +663,10 @@ const COPY_ZH: UiCopy = UiCopy {
     dialog_copy_link: "复制链接",
     dialog_link_copied: "链接已复制。",
     active_label: "进行中",
+    video_pause: "暂停",
+    video_play: "播放",
+    video_pause_aria: "暂停横幅视频",
+    video_play_aria: "播放横幅视频",
 };
 
 const COPY_KO: UiCopy = UiCopy {
@@ -763,6 +783,10 @@ const COPY_KO: UiCopy = UiCopy {
     dialog_copy_link: "링크 복사",
     dialog_link_copied: "링크를 복사했습니다.",
     active_label: "진행 중",
+    video_pause: "일시정지",
+    video_play: "재생",
+    video_pause_aria: "배너 영상 일시정지",
+    video_play_aria: "배너 영상 재생",
 };
 
 const COPY_RU: UiCopy = UiCopy {
@@ -879,6 +903,10 @@ const COPY_RU: UiCopy = UiCopy {
     dialog_copy_link: "Копировать ссылку",
     dialog_link_copied: "Ссылка скопирована.",
     active_label: "Активно",
+    video_pause: "Пауза",
+    video_play: "Пуск",
+    video_pause_aria: "Поставить видео на паузу",
+    video_play_aria: "Воспроизвести видео",
 };
 
 const COPY_ES: UiCopy = UiCopy {
@@ -995,6 +1023,10 @@ const COPY_ES: UiCopy = UiCopy {
     dialog_copy_link: "Copiar enlace",
     dialog_link_copied: "Enlace copiado.",
     active_label: "Activo",
+    video_pause: "Pausar",
+    video_play: "Reproducir",
+    video_pause_aria: "Pausar video del banner",
+    video_play_aria: "Reproducir video del banner",
 };
 
 const COPY_PT: UiCopy = UiCopy {
@@ -1111,6 +1143,10 @@ const COPY_PT: UiCopy = UiCopy {
     dialog_copy_link: "Copiar link",
     dialog_link_copied: "Link copiado.",
     active_label: "Ativo",
+    video_pause: "Pausar",
+    video_play: "Reproduzir",
+    video_pause_aria: "Pausar vídeo do banner",
+    video_play_aria: "Reproduzir vídeo do banner",
 };
 
 const COPY_DE: UiCopy = UiCopy {
@@ -1227,6 +1263,10 @@ const COPY_DE: UiCopy = UiCopy {
     dialog_copy_link: "Link kopieren",
     dialog_link_copied: "Link kopiert.",
     active_label: "Aktiv",
+    video_pause: "Pause",
+    video_play: "Start",
+    video_pause_aria: "Banner-Video pausieren",
+    video_play_aria: "Banner-Video abspielen",
 };
 
 const COPY_FR: UiCopy = UiCopy {
@@ -1343,6 +1383,10 @@ const COPY_FR: UiCopy = UiCopy {
     dialog_copy_link: "Copier le lien",
     dialog_link_copied: "Lien copié.",
     active_label: "Actif",
+    video_pause: "Pause",
+    video_play: "Lire",
+    video_pause_aria: "Mettre la bannière en pause",
+    video_play_aria: "Lire la vidéo de bannière",
 };
 
 // Localize the known portfolio entries while leaving ID straight from public/projects.json.

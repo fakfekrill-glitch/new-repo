@@ -1,3 +1,4 @@
+use crate::components::banner_video::BannerVideo;
 use crate::i18n::{copy, format_count};
 use crate::models::{safe_media_url, Lang, LoadState, PortfolioData, Project, ALL_CATEGORY};
 use leptos::ev;
@@ -276,6 +277,12 @@ pub fn ProjectsSection(
                                     <div>
                                         {featured_opt.map(|project| {
                                             let p_click = project.clone();
+                                            let video_url = safe_media_url(&project.video_url);
+                                            let poster_url = safe_media_url(&project.poster_url);
+                                            let video_alt = project
+                                                .video_alt
+                                                .clone()
+                                                .unwrap_or_else(|| project.title.clone());
                                             let media_url = safe_media_url(&project.image_url);
                                             let media_alt = project
                                                 .image_alt
@@ -294,20 +301,30 @@ pub fn ProjectsSection(
                                                         </div>
                                                         <h3 class="featured-title">{project.title.clone()}</h3>
                                                         <p class="project-summary">{project.summary.clone()}</p>
-                                                        {media_url.map(|src| {
-                                                            view! {
-                                                                <figure class="project-media">
-                                                                    <img
-                                                                        src=src
-                                                                        alt=media_alt
-                                                                        width="1280"
-                                                                        height="800"
-                                                                        loading="lazy"
-                                                                        decoding="async"
-                                                                    />
-                                                                </figure>
-                                                            }
-                                                        })}
+                                                        {match video_url {
+                                                            Some(v_src) => view! {
+                                                                <BannerVideo
+                                                                    src=v_src
+                                                                    poster=poster_url
+                                                                    alt=video_alt
+                                                                    lang=lang
+                                                                />
+                                                            }.into_any(),
+                                                            None => media_url.map(|src| {
+                                                                view! {
+                                                                    <figure class="project-media">
+                                                                        <img
+                                                                            src=src
+                                                                            alt=media_alt
+                                                                            width="1280"
+                                                                            height="800"
+                                                                            loading="lazy"
+                                                                            decoding="async"
+                                                                        />
+                                                                    </figure>
+                                                                }
+                                                            }).into_any(),
+                                                        }}
                                                     </div>
 
                                                     <div class="featured-aside">
@@ -364,8 +381,30 @@ pub fn ProjectsSection(
                                                         .into_iter()
                                                         .map(|project| {
                                                             let p_click = project.clone();
+                                                            let thumb_url = safe_media_url(&project.image_url);
+                                                            let thumb_alt = project
+                                                                .image_alt
+                                                                .clone()
+                                                                .unwrap_or_else(|| project.title.clone());
+                                                            let row_class = if thumb_url.is_some() {
+                                                                "project-row project-row-with-thumb"
+                                                            } else {
+                                                                "project-row"
+                                                            };
                                                             view! {
-                                                                <li class="project-row" data-project-id=project.id.clone()>
+                                                                <li class=row_class data-project-id=project.id.clone()>
+                                                                    {thumb_url.map(|src| view! {
+                                                                        <figure class="project-row-thumb">
+                                                                            <img
+                                                                                src=src
+                                                                                alt=thumb_alt
+                                                                                width="720"
+                                                                                height="1440"
+                                                                                loading="lazy"
+                                                                                decoding="async"
+                                                                            />
+                                                                        </figure>
+                                                                    })}
                                                                     <div class="project-row-main">
                                                                         <div class="project-meta-row">
                                                                             <span class="project-idx">{project.index.clone()}</span>

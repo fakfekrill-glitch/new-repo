@@ -1,3 +1,4 @@
+use crate::components::banner_video::BannerVideo;
 use crate::components::icons::IconClose;
 use crate::i18n::copy;
 use crate::models::{safe_http_url, safe_media_url, DialogContent, Lang};
@@ -76,6 +77,9 @@ pub fn ProjectDialog(
                     let repo = safe_http_url(&project.repo_url);
                     let releases = safe_http_url(&project.releases_url);
                     let demo = safe_http_url(&project.demo_url);
+                    let video_url = safe_media_url(&project.video_url);
+                    let poster_url = safe_media_url(&project.poster_url);
+                    let video_alt = project.video_alt.unwrap_or_else(|| project.title.clone());
                     let media_url = safe_media_url(&project.image_url);
                     let media_alt = project.image_alt.unwrap_or_else(|| project.title.clone());
                     let has_links = repo.is_some() || releases.is_some() || demo.is_some();
@@ -108,14 +112,26 @@ pub fn ProjectDialog(
 
                             <p class="project-summary">{project.summary}</p>
 
+                            {video_url.map(|v_src| {
+                                view! {
+                                    <BannerVideo
+                                        src=v_src
+                                        poster=poster_url
+                                        alt=video_alt
+                                        lang=lang
+                                        compact=true
+                                    />
+                                }
+                            })}
+
                             {media_url.map(|src| {
                                 view! {
-                                    <figure class="project-media dialog-media">
+                                    <figure class="project-media dialog-shot">
                                         <img
                                             src=src
                                             alt=media_alt
-                                            width="1280"
-                                            height="800"
+                                            width="720"
+                                            height="1440"
                                             decoding="async"
                                         />
                                     </figure>
