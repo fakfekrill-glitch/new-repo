@@ -1,5 +1,5 @@
 use crate::i18n::copy;
-use crate::models::{safe_media_url, Lang, Profile};
+use crate::models::{safe_http_url, safe_media_url, Lang, Profile};
 use leptos::html;
 use leptos::prelude::*;
 
@@ -47,6 +47,12 @@ pub fn Hero(
             .get()
             .and_then(|p| p.avatar_alt)
             .unwrap_or_else(|| copy(lang.get()).avatar_alt.to_string())
+    };
+
+    let github_url = move || {
+        profile
+            .get()
+            .and_then(|p| safe_http_url(&p.github_url))
     };
 
     let role = move || {
@@ -119,6 +125,17 @@ pub fn Hero(
                         <a href="#kontak" class="btn btn-secondary">
                             {move || copy(lang.get()).cta_contact}
                         </a>
+                        {move || github_url().map(|url| view! {
+                            <a
+                                href=url
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                referrerpolicy="no-referrer"
+                                class="btn btn-ghost"
+                            >
+                                "GitHub ↗"
+                            </a>
+                        })}
                     </div>
 
                     <div class="hero-meta-line">

@@ -1,4 +1,4 @@
-use crate::models::PortfolioData;
+use crate::models::{Lang, PortfolioData};
 use js_sys::Function;
 use wasm_bindgen::{JsCast, JsValue};
 use wasm_bindgen_futures::JsFuture;
@@ -6,6 +6,7 @@ use web_sys::Response;
 
 const MAX_PROJECTS_JSON_BYTES: usize = 256 * 1024;
 const MAX_HASH_LEN: usize = 128;
+const LANG_STORAGE_KEY: &str = "portfolio_lang";
 
 pub fn set_document_title(title: &str) {
     if let Some(document) = web_sys::window().and_then(|w| w.document()) {
@@ -19,6 +20,37 @@ pub fn set_document_lang(lang: &str) {
         .and_then(|d| d.document_element())
     {
         let _ = root.set_attribute("lang", lang);
+    }
+}
+
+pub fn load_initial_lang() -> Lang {
+    let Some(window) = web_sys::window() else {
+        return Lang::Id;
+    };
+
+    if let Ok(Some(storage)) = window.local_storage() {
+        if let Ok(Some(saved)) = storage.get_item(LANG_STORAGE_KEY) {
+            if let Some(lang) = Lang::from_code(&saved) {
+                return lang;
+            }
+        }
+    }
+
+    if let Some(tag) = window.navigator().language() {
+        if let Some(lang) = Lang::from_browser_tag(&tag) {
+            return lang;
+        }
+    }
+
+    Lang::Id
+}
+
+pub fn save_lang_preference(code: &str) {
+    if Lang::from_code(code).is_none() {
+        return;
+    }
+    if let Some(Ok(Some(storage))) = web_sys::window().map(|w| w.local_storage()) {
+        let _ = storage.set_item(LANG_STORAGE_KEY, code);
     }
 }
 
@@ -45,6 +77,20 @@ pub async fn fetch_portfolio_data() -> Result<PortfolioData, String> {
         ));
     }
 
+    let headers = resp.headers();
+    if let Ok(Some(content_type)) = headers.get("content-type") {
+        if !content_type.to_ascii_lowercase().contains("application/json") {
+            return Err("Tipe konten /projects.json bukan application/json.".to_string());
+        }
+    }
+    if let Ok(Some(content_length)) = headers.get("content-length") {
+        if let Ok(len) = content_length.trim().parse::<usize>() {
+            if len > MAX_PROJECTS_JSON_BYTES {
+                return Err("Ukuran /projects.json melebihi batas aman 256 KiB.".to_string());
+            }
+        }
+    }
+
     let text_promise = resp
         .text()
         .map_err(|_| "Gagal membaca isi teks dari /projects.json.".to_string())?;
@@ -55,9 +101,7 @@ pub async fn fetch_portfolio_data() -> Result<PortfolioData, String> {
         .as_string()
         .ok_or_else(|| "Format teks /projects.json tidak valid.".to_string())?;
     if text.len() > MAX_PROJECTS_JSON_BYTES {
-        return Err(
-            "Ukuran /projects.json melebihi batas aman 256 KiB.".to_string(),
-        );
+        return Err("Ukuran /projects.json melebihi batas aman 256 KiB.".to_string());
     }
 
     serde_json::from_str::<PortfolioData>(&text).map_err(|err| {
@@ -115,15 +159,19 @@ pub fn read_location_hash() -> String {
         .unwrap_or_default()
 }
 
+fn sanitize_local_pathname(pathname: &str) -> String {
+    if pathname.starts_with('/') && !pathname.starts_with("//") && !pathname.contains('\\') {
+        pathname.to_string()
+    } else {
+        "/".to_string()
+    }
+}
+
 pub fn replace_location_hash(hash: Option<&str>) -> Option<String> {
     let window = web_sys::window()?;
     let location = window.location();
     let pathname = location.pathname().unwrap_or_else(|_| "/".to_string());
-    let safe_path = if pathname.starts_with('/') && !pathname.starts_with("//") && !pathname.contains('\\') {
-        pathname
-    } else {
-        "/".to_string()
-    };
+    let safe_path = sanitize_local_pathname(&pathname);
     let search = location.search().unwrap_or_default();
     let origin = location.origin().unwrap_or_default();
 
@@ -142,10 +190,17 @@ pub fn replace_location_hash(hash: Option<&str>) -> Option<String> {
 }
 
 pub fn build_deep_link_url(hash: &str) -> Option<String> {
+    if !hash.starts_with('#') || hash.len() > MAX_HASH_LEN {
+        return None;
+    }
     let window = web_sys::window()?;
     let location = window.location();
     let origin = location.origin().ok()?;
+    if !(origin.starts_with("https://") || origin.starts_with("http://")) {
+        return None;
+    }
     let pathname = location.pathname().unwrap_or_else(|_| "/".to_string());
+    let safe_path = sanitize_local_pathname(&pathname);
     let search = location.search().unwrap_or_default();
-    Some(format!("{}{}{}{}", origin, pathname, search, hash))
+    Some(format!("{}{}{}{}", origin, safe_path, search, hash))
 }

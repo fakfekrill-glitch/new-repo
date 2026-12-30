@@ -6,6 +6,7 @@ TRUNK_VERSION="0.22.2"
 TRUNK_ARCHIVE="trunk-x86_64-unknown-linux-musl.tar.gz"
 TRUNK_BASE_URL="https://github.com/trunk-rs/trunk/releases/download/v${TRUNK_VERSION}"
 WORK_DIR="$(mktemp -d)"
+chmod 0700 "$WORK_DIR"
 trap 'rm -rf "$WORK_DIR"' EXIT
 
 if ! command -v rustup >/dev/null 2>&1; then
@@ -49,3 +50,10 @@ fi
 
 echo "Menjalankan build release Trunk..."
 trunk build --release --locked --skip-version-check
+
+if ! command -v node >/dev/null 2>&1; then
+  echo "node tidak ditemukan untuk menjalankan scripts/harden-dist.mjs" >&2
+  exit 1
+fi
+echo "Mengekstrak bootstrap inline ke berkas eksternal ber-SRI..."
+node scripts/harden-dist.mjs dist

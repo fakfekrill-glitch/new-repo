@@ -60,6 +60,8 @@ pub struct Project {
     #[serde(default)]
     pub featured: bool,
     pub repo_url: Option<String>,
+    #[serde(default)]
+    pub releases_url: Option<String>,
     pub demo_url: Option<String>,
     #[serde(default)]
     pub image_url: Option<String>,
@@ -196,6 +198,29 @@ impl Lang {
             _ => None,
         }
     }
+
+    pub fn from_browser_tag(tag: &str) -> Option<Self> {
+        let primary = tag
+            .trim()
+            .to_ascii_lowercase()
+            .split(&['-', '_'][..])
+            .next()
+            .unwrap_or("")
+            .to_string();
+        match primary.as_str() {
+            "id" | "in" => Some(Lang::Id),
+            "en" => Some(Lang::En),
+            "ja" => Some(Lang::Ja),
+            "zh" => Some(Lang::Zh),
+            "ko" => Some(Lang::Ko),
+            "ru" => Some(Lang::Ru),
+            "es" => Some(Lang::Es),
+            "pt" => Some(Lang::Pt),
+            "de" => Some(Lang::De),
+            "fr" => Some(Lang::Fr),
+            _ => None,
+        }
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -209,14 +234,23 @@ const MAX_URL_LEN: usize = 2048;
 const MAX_EMAIL_LEN: usize = 254;
 const MAX_EMAIL_LOCAL_LEN: usize = 64;
 
+fn is_bidi_or_zero_width(ch: char) -> bool {
+    matches!(
+        ch,
+        '\u{200B}'..='\u{200F}' | '\u{202A}'..='\u{202E}' | '\u{2066}'..='\u{2069}' | '\u{FEFF}'
+    )
+}
+
 fn has_control_or_whitespace(value: &str) -> bool {
-    value.chars().any(|ch| ch.is_control() || ch.is_whitespace())
+    value
+        .chars()
+        .any(|ch| ch.is_control() || ch.is_whitespace() || is_bidi_or_zero_width(ch))
 }
 
 pub fn sanitize_single_line(value: &str, max_chars: usize) -> String {
     value
         .chars()
-        .filter(|ch| !ch.is_control())
+        .filter(|ch| !ch.is_control() && !is_bidi_or_zero_width(*ch))
         .take(max_chars)
         .collect::<String>()
         .trim()
@@ -342,5 +376,23 @@ mod tests {
     #[test]
     fn sanitize_single_line_strips_controls_and_caps_len() {
         assert_eq!(sanitize_single_line("Hi\r\nThere\t!", 6), "HiTher");
+        assert_eq!(sanitize_single_line("ab\u{202E}cd\u{200B}", 10), "abcd");
+    }
+
+    #[test]
+    fn urls_and_email_reject_bidi_and_zero_width_spoofing() {
+        assert!(safe_http_url(&opt("https://github.com/fakfekrill\u{202E}-glitch/")).is_none());
+        assert!(safe_media_url(&opt("/profile\u{200B}.webp")).is_none());
+        assert!(!is_valid_email("dalu\u{202E}@example.com"));
+    }
+
+    #[test]
+    fn browser_tag_maps_supported_languages() {
+        assert_eq!(Lang::from_browser_tag("ja-JP"), Some(Lang::Ja));
+        assert_eq!(Lang::from_browser_tag("zh-Hans-CN"), Some(Lang::Zh));
+        assert_eq!(Lang::from_browser_tag("id-ID"), Some(Lang::Id));
+        assert_eq!(Lang::from_browser_tag("en_US"), Some(Lang::En));
+        assert_eq!(Lang::from_browser_tag("pt-BR"), Some(Lang::Pt));
+        assert_eq!(Lang::from_browser_tag("ar-SA"), None);
     }
 }

@@ -13,8 +13,8 @@ use crate::models::{
     DialogContent, Lang, LoadState, PortfolioData, Profile, Project, TechnicalNote, ALL_CATEGORY,
 };
 use crate::state::{
-    fetch_portfolio_data, read_location_hash, replace_location_hash, set_document_lang,
-    set_document_title,
+    fetch_portfolio_data, load_initial_lang, read_location_hash, replace_location_hash,
+    save_lang_preference, set_document_lang, set_document_title,
 };
 use leptos::ev;
 use leptos::prelude::*;
@@ -117,7 +117,7 @@ pub fn App() -> impl IntoView {
     let (active_category, set_active_category) = signal(ALL_CATEGORY.to_string());
     let (search_query, set_search_query) = signal(String::new());
     let (motion_enabled, _set_motion_enabled) = signal(true);
-    let (lang, set_lang) = signal(Lang::Id);
+    let (lang, set_lang) = signal(load_initial_lang());
 
     let localized_state = Memo::new(move |_| match data_state.get() {
         LoadState::Loaded(data) => LoadState::Loaded(localize_data(&data, lang.get())),
@@ -278,6 +278,7 @@ pub fn App() -> impl IntoView {
     });
 
     let on_select_lang = Callback::new(move |next_lang: Lang| {
+        save_lang_preference(next_lang.code());
         set_lang.set(next_lang);
     });
 

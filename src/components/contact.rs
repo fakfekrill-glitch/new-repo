@@ -239,6 +239,7 @@ pub fn ContactSection(
                                                 href=href
                                                 target="_blank"
                                                 rel="noopener noreferrer"
+                                                referrerpolicy="no-referrer"
                                             >
                                                 {url}
                                             </a>

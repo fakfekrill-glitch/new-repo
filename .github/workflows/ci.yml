@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate static assets and config
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, xml.etree.ElementTree as ET
+
+          for json_path in ["public/projects.json", "public/site.webmanifest", "vercel.json"]:
+              json.loads(pathlib.Path(json_path).read_text(encoding="utf-8"))
+
+          tree = ET.parse("public/sitemap.xml")
+          locs = [el.text for el in tree.getroot().iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+          assert locs == ["https://daluraziq-dev.vercel.app/"], f"Unexpected sitemap locs: {locs}"
+
+          css = pathlib.Path("styles/main.css").read_text(encoding="utf-8")
+          assert css.count("{") == css.count("}"), "Unbalanced CSS braces"
+
+          sec = pathlib.Path("public/.well-known/security.txt").read_text(encoding="utf-8")
+          assert "Contact: mailto:" in sec and "Expires:" in sec and "Canonical:" in sec
+
+          robots = pathlib.Path("public/robots.txt").read_text(encoding="utf-8")
+          assert "Sitemap: https://daluraziq-dev.vercel.app/sitemap.xml" in robots
+
+          bad_chars = ["\u2014", "\u2013"]
+          for p in list(pathlib.Path("src").rglob("*.rs")) + [
+              pathlib.Path("public/projects.json"),
+              pathlib.Path("public/robots.txt"),
+              pathlib.Path("README.md"),
+          ]:
+              text = p.read_text(encoding="utf-8")
+              for ch in bad_chars:
+                  assert ch not in text, f"Disallowed dash in {p}"
+
+          for p in [pathlib.Path("index.html"), pathlib.Path("public/robots.txt"), pathlib.Path("public/sitemap.xml")]:
+              t = p.read_text(encoding="utf-8")
+              assert "domain-anda.example" not in t and "domain-asli-kamu.tld" not in t, f"Placeholder domain in {p}"
+
+          print("Static validation OK")
+          PY
+
+      - name: Run harden-dist syntax check
+        run: node --check scripts/harden-dist.mjs
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Run Rust unit tests
+        run: cargo test --locked
+
+      - name: Build and harden release bundle
+        run: ./build.sh
+
+      - name: Verify strict CSP readiness on dist/index.html
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          html = pathlib.Path("dist/index.html").read_text(encoding="utf-8")
+          inline_js = re.findall(r"<script\b(?![^>]*\bsrc=)(?![^>]*type=[\"']application/ld\+json[\"'])[^>]*>", html, re.I)
+          assert not inline_js, f"Unexpected executable inline script tags: {inline_js}"
+          assert pathlib.Path("dist/.well-known/security.txt").exists(), "Missing dist/.well-known/security.txt"
+          assert pathlib.Path("dist/site.webmanifest").exists(), "Missing dist/site.webmanifest"
+          assert pathlib.Path("dist/apple-touch-icon.png").exists(), "Missing dist/apple-touch-icon.png"
+          print("Hardened dist verification OK")
+          PY

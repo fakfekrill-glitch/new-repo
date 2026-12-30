@@ -74,10 +74,11 @@ pub fn ProjectDialog(
                 Some(DialogContent::Project(project)) => {
                     let project_hash = format!("#proyek/{}", project.id);
                     let repo = safe_http_url(&project.repo_url);
+                    let releases = safe_http_url(&project.releases_url);
                     let demo = safe_http_url(&project.demo_url);
                     let media_url = safe_media_url(&project.image_url);
                     let media_alt = project.image_alt.unwrap_or_else(|| project.title.clone());
-                    let has_links = repo.is_some() || demo.is_some();
+                    let has_links = repo.is_some() || releases.is_some() || demo.is_some();
 
                     Some(view! {
                         <div class="dialog-inner">
@@ -182,9 +183,23 @@ pub fn ProjectDialog(
                                                 href=url
                                                 target="_blank"
                                                 rel="noopener noreferrer"
+                                                referrerpolicy="no-referrer"
                                                 class="btn btn-secondary"
                                             >
                                                 {move || copy(lang.get()).dialog_open_repo}
+                                            </a>
+                                        }
+                                    })}
+                                    {releases.map(|url| {
+                                        view! {
+                                            <a
+                                                href=url
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                referrerpolicy="no-referrer"
+                                                class="btn btn-secondary"
+                                            >
+                                                {move || copy(lang.get()).dialog_open_releases}
                                             </a>
                                         }
                                     })}
@@ -194,6 +209,7 @@ pub fn ProjectDialog(
                                                 href=url
                                                 target="_blank"
                                                 rel="noopener noreferrer"
+                                                referrerpolicy="no-referrer"
                                                 class="btn btn-primary"
                                             >
                                                 {move || copy(lang.get()).dialog_open_demo}
@@ -291,6 +307,7 @@ pub fn ProjectDialog(
                                                 href=url
                                                 target="_blank"
                                                 rel="noopener noreferrer"
+                                                referrerpolicy="no-referrer"
                                                 class="btn btn-primary"
                                             >
                                                 {move || copy(lang.get()).dialog_read_article}

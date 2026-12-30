@@ -103,6 +103,7 @@ pub fn AboutSection(
                                                                 href=href
                                                                 target="_blank"
                                                                 rel="noopener noreferrer"
+                                                                referrerpolicy="no-referrer"
                                                                 class="btn btn-secondary"
                                                             >
                                                                 {format!("{} ↗", cv_label)}
