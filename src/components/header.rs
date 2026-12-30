@@ -128,7 +128,15 @@ pub fn Header(
                             height="34"
                             decoding="async"
                         />
-                        <span>{move || brand_name.get()}</span>
+                        <span class="brand-name-full">{move || brand_name.get()}</span>
+                        <span class="brand-name-short">{move || {
+                            let full = brand_name.get();
+                            let mut parts = full.split_whitespace();
+                            match (parts.next(), parts.next()) {
+                                (Some(a), Some(b)) => format!("{} {}", a, b),
+                                _ => full,
+                            }
+                        }}</span>
                     </a>
 
                     <nav
