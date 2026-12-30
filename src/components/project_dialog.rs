@@ -125,6 +125,7 @@ pub fn ProjectDialog(
                             })}
 
                             {media_url.map(|src| {
+                                let full_href = src.clone();
                                 view! {
                                     <figure class="project-media dialog-shot">
                                         <img
@@ -134,6 +135,17 @@ pub fn ProjectDialog(
                                             height="1440"
                                             decoding="async"
                                         />
+                                        <figcaption class="dialog-shot-caption">
+                                            <a
+                                                href=full_href
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                referrerpolicy="no-referrer"
+                                                class="inline-action-btn"
+                                            >
+                                                {move || copy(lang.get()).dialog_open_full_image}
+                                            </a>
+                                        </figcaption>
                                     </figure>
                                 }
                             })}

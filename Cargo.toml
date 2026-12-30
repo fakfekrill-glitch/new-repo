@@ -37,6 +37,8 @@ web-sys = { version = "0.3", features = [
     "EventTarget",
     "History",
     "Location",
+    "IntersectionObserver",
+    "IntersectionObserverEntry",
     "console",
 ] }
 

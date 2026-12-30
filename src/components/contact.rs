@@ -362,9 +362,23 @@ pub fn ContactSection(
                     </div>
 
                     <div class="form-field">
-                        <label for="contact-message" class="field-label">
-                            {move || copy(lang.get()).label_message}
-                        </label>
+                        <div class="field-label-row">
+                            <label for="contact-message" class="field-label">
+                                {move || copy(lang.get()).label_message}
+                            </label>
+                            <span
+                                class=move || {
+                                    if message.get().chars().count() >= 1900 {
+                                        "char-counter is-near-limit"
+                                    } else {
+                                        "char-counter"
+                                    }
+                                }
+                                aria-live="polite"
+                            >
+                                {move || format!("{} / {}", message.get().chars().count(), MAX_MESSAGE_CHARS)}
+                            </span>
+                        </div>
                         <textarea
                             id="contact-message"
                             node_ref=message_ref

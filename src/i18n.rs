@@ -109,6 +109,10 @@ pub struct UiCopy {
     pub dialog_open_repo: &'static str,
     pub dialog_open_releases: &'static str,
     pub dialog_open_demo: &'static str,
+    pub dialog_open_full_image: &'static str,
+    pub kernel_image_alt: &'static str,
+    pub kernel_video_alt: &'static str,
+    pub webui_image_alt: &'static str,
     pub dialog_no_links: &'static str,
     pub dialog_read_article: &'static str,
     pub dialog_no_article_link: &'static str,
@@ -297,6 +301,10 @@ const COPY_ID: UiCopy = UiCopy {
     dialog_open_repo: "Buka repositori ↗",
     dialog_open_releases: "Rilis ↗",
     dialog_open_demo: "Buka demo ↗",
+    dialog_open_full_image: "Lihat ukuran penuh ↗",
+    kernel_image_alt: "Tampilan BakaSU pada POCO X3 Pro dengan kernel 4.19.404-g30426637, Android 16, SuSFS v2.4.0, dan SELinux Enforcing",
+    kernel_video_alt: "Banner animasi E404 Kernel untuk POCO X3 Pro (vayu)",
+    webui_image_alt: "Tampilan panel WebUI E404 Kernel R8 pada POCO X3 Pro (vayu) dengan tombol aksi serta pantauan CPU dan GPU",
     dialog_no_links: "Tautan repositori dan demo belum diisi.",
     dialog_read_article: "Baca selengkapnya ↗",
     dialog_no_article_link: "Tautan artikel eksternal belum diisi.",
@@ -417,6 +425,10 @@ const COPY_EN: UiCopy = UiCopy {
     dialog_open_repo: "Open repository ↗",
     dialog_open_releases: "Releases ↗",
     dialog_open_demo: "Open demo ↗",
+    dialog_open_full_image: "Open full size ↗",
+    kernel_image_alt: "BakaSU screen on POCO X3 Pro running kernel 4.19.404-g30426637, Android 16, SuSFS v2.4.0, and SELinux Enforcing",
+    kernel_video_alt: "Animated E404 Kernel banner for POCO X3 Pro (vayu)",
+    webui_image_alt: "E404 Kernel R8 WebUI panel on POCO X3 Pro (vayu) with quick actions and live CPU and GPU monitoring",
     dialog_no_links: "Repository and demo links are not set yet.",
     dialog_read_article: "Read article ↗",
     dialog_no_article_link: "External article link is not set yet.",
@@ -537,6 +549,10 @@ const COPY_JA: UiCopy = UiCopy {
     dialog_open_repo: "リポジトリを開く ↗",
     dialog_open_releases: "リリース ↗",
     dialog_open_demo: "デモを開く ↗",
+    dialog_open_full_image: "フルサイズで見る ↗",
+    kernel_image_alt: "POCO X3 Pro 上で kernel 4.19.404-g30426637、Android 16、SuSFS v2.4.0、SELinux Enforcing が動作する BakaSU 画面",
+    kernel_video_alt: "POCO X3 Pro (vayu) 向け E404 Kernel のアニメーションバナー",
+    webui_image_alt: "POCO X3 Pro (vayu) の E404 Kernel R8 WebUI パネル（操作ボタンと CPU/GPU 監視）",
     dialog_no_links: "リポジトリとデモのリンクは未設定です。",
     dialog_read_article: "記事を読む ↗",
     dialog_no_article_link: "外部記事リンクは未設定です。",
@@ -657,6 +673,10 @@ const COPY_ZH: UiCopy = UiCopy {
     dialog_open_repo: "打开仓库 ↗",
     dialog_open_releases: "版本发布 ↗",
     dialog_open_demo: "打开演示 ↗",
+    dialog_open_full_image: "查看原图 ↗",
+    kernel_image_alt: "POCO X3 Pro 上运行 4.19.404-g30426637 内核、Android 16、SuSFS v2.4.0 与 SELinux Enforcing 的 BakaSU 界面",
+    kernel_video_alt: "POCO X3 Pro (vayu) 的 E404 Kernel 动态横幅",
+    webui_image_alt: "POCO X3 Pro (vayu) 的 E404 Kernel R8 WebUI 面板，显示快捷操作及 CPU/GPU 监控",
     dialog_no_links: "暂未填写仓库和演示链接。",
     dialog_read_article: "查看原文 ↗",
     dialog_no_article_link: "暂未填写外部文章链接。",
@@ -777,6 +797,10 @@ const COPY_KO: UiCopy = UiCopy {
     dialog_open_repo: "저장소 열기 ↗",
     dialog_open_releases: "릴리스 ↗",
     dialog_open_demo: "데모 열기 ↗",
+    dialog_open_full_image: "원본 크기 보기 ↗",
+    kernel_image_alt: "POCO X3 Pro에서 4.19.404-g30426637 커널, Android 16, SuSFS v2.4.0, SELinux Enforcing이 동작 중인 BakaSU 화면",
+    kernel_video_alt: "POCO X3 Pro (vayu)용 E404 Kernel 애니메이션 배너",
+    webui_image_alt: "POCO X3 Pro (vayu)의 E404 Kernel R8 WebUI 패널(빠른 동작과 CPU/GPU 모니터링)",
     dialog_no_links: "저장소 및 데모 링크가 아직 없습니다.",
     dialog_read_article: "원문 보기 ↗",
     dialog_no_article_link: "외부 글 링크가 아직 없습니다.",
@@ -897,6 +921,10 @@ const COPY_RU: UiCopy = UiCopy {
     dialog_open_repo: "Репозиторий ↗",
     dialog_open_releases: "Релизы ↗",
     dialog_open_demo: "Демо ↗",
+    dialog_open_full_image: "Полный размер ↗",
+    kernel_image_alt: "Экран BakaSU на POCO X3 Pro с ядром 4.19.404-g30426637, Android 16, SuSFS v2.4.0 и SELinux Enforcing",
+    kernel_video_alt: "Анимированный баннер E404 Kernel для POCO X3 Pro (vayu)",
+    webui_image_alt: "Панель WebUI E404 Kernel R8 на POCO X3 Pro (vayu) с быстрыми действиями и мониторингом CPU и GPU",
     dialog_no_links: "Ссылки на репозиторий и демо пока не указаны.",
     dialog_read_article: "Читать полностью ↗",
     dialog_no_article_link: "Ссылка на внешнюю статью пока не указана.",
@@ -1017,6 +1045,10 @@ const COPY_ES: UiCopy = UiCopy {
     dialog_open_repo: "Abrir repositorio ↗",
     dialog_open_releases: "Lanzamientos ↗",
     dialog_open_demo: "Abrir demo ↗",
+    dialog_open_full_image: "Ver tamaño completo ↗",
+    kernel_image_alt: "Pantalla de BakaSU en POCO X3 Pro con kernel 4.19.404-g30426637, Android 16, SuSFS v2.4.0 y SELinux Enforcing",
+    kernel_video_alt: "Banner animado de E404 Kernel para POCO X3 Pro (vayu)",
+    webui_image_alt: "Panel WebUI E404 Kernel R8 en POCO X3 Pro (vayu) con acciones rápidas y monitor de CPU y GPU",
     dialog_no_links: "Los enlaces de repositorio y demo aún no están definidos.",
     dialog_read_article: "Leer artículo ↗",
     dialog_no_article_link: "El enlace externo aún no está definido.",
@@ -1137,6 +1169,10 @@ const COPY_PT: UiCopy = UiCopy {
     dialog_open_repo: "Abrir repositório ↗",
     dialog_open_releases: "Versões ↗",
     dialog_open_demo: "Abrir demo ↗",
+    dialog_open_full_image: "Ver tamanho real ↗",
+    kernel_image_alt: "Tela do BakaSU no POCO X3 Pro com kernel 4.19.404-g30426637, Android 16, SuSFS v2.4.0 e SELinux Enforcing",
+    kernel_video_alt: "Banner animado do E404 Kernel para POCO X3 Pro (vayu)",
+    webui_image_alt: "Painel WebUI E404 Kernel R8 no POCO X3 Pro (vayu) com ações rápidas e monitoramento de CPU e GPU",
     dialog_no_links: "Links de repositório e demo ainda não definidos.",
     dialog_read_article: "Ler artigo ↗",
     dialog_no_article_link: "Link externo ainda não definido.",
@@ -1257,6 +1293,10 @@ const COPY_DE: UiCopy = UiCopy {
     dialog_open_repo: "Repository öffnen ↗",
     dialog_open_releases: "Releases ↗",
     dialog_open_demo: "Demo öffnen ↗",
+    dialog_open_full_image: "In voller Größe öffnen ↗",
+    kernel_image_alt: "BakaSU-Ansicht auf dem POCO X3 Pro mit Kernel 4.19.404-g30426637, Android 16, SuSFS v2.4.0 und SELinux Enforcing",
+    kernel_video_alt: "Animiertes E404-Kernel-Banner für POCO X3 Pro (vayu)",
+    webui_image_alt: "E404 Kernel R8 WebUI auf dem POCO X3 Pro (vayu) mit Schnellaktionen sowie CPU- und GPU-Überwachung",
     dialog_no_links: "Repository- und Demo-Links sind noch nicht eingetragen.",
     dialog_read_article: "Artikel öffnen ↗",
     dialog_no_article_link: "Externer Artikel-Link ist noch nicht eingetragen.",
@@ -1377,6 +1417,10 @@ const COPY_FR: UiCopy = UiCopy {
     dialog_open_repo: "Ouvrir le dépôt ↗",
     dialog_open_releases: "Versions ↗",
     dialog_open_demo: "Ouvrir la démo ↗",
+    dialog_open_full_image: "Ouvrir en taille réelle ↗",
+    kernel_image_alt: "Écran BakaSU sur POCO X3 Pro avec kernel 4.19.404-g30426637, Android 16, SuSFS v2.4.0 et SELinux Enforcing",
+    kernel_video_alt: "Bannière animée E404 Kernel pour POCO X3 Pro (vayu)",
+    webui_image_alt: "Panneau WebUI E404 Kernel R8 sur POCO X3 Pro (vayu) avec actions rapides et suivi CPU et GPU",
     dialog_no_links: "Les liens du dépôt et de la démo ne sont pas encore définis.",
     dialog_read_article: "Lire l'article ↗",
     dialog_no_article_link: "Le lien externe n'est pas encore défini.",
@@ -1397,6 +1441,13 @@ pub fn localize_data(data: &PortfolioData, lang: Lang) -> PortfolioData {
     let mut out = data.clone();
     let c = copy(lang);
     out.profile.avatar_alt = Some(c.avatar_alt.to_string());
+    if let Some(p) = out.projects.iter_mut().find(|p| p.id == "custom-kernel-poco-x3-pro") {
+        p.image_alt = Some(c.kernel_image_alt.to_string());
+        p.video_alt = Some(c.kernel_video_alt.to_string());
+    }
+    if let Some(p) = out.projects.iter_mut().find(|p| p.id == "webui-control-ksu") {
+        p.image_alt = Some(c.webui_image_alt.to_string());
+    }
 
     match lang {
         Lang::Id => unreachable!(),
@@ -1412,19 +1463,19 @@ pub fn localize_data(data: &PortfolioData, lang: Lang) -> PortfolioData {
             if let Some(p) = out.projects.iter_mut().find(|p| p.id == "custom-kernel-poco-x3-pro") {
                 p.year = c.active_label.into();
                 p.role = "Custom Kernel Developer".into();
-                p.summary = "Development, configuration, builds, and daily testing of a custom kernel for POCO X3 Pro.".into();
+                p.summary = "Development, configuration, builds, and daily testing of a custom kernel for POCO X3 Pro (vayu) based on 4.19.404-g30426637 on Android 16 with SuSFS v2.4.0.".into();
                 p.problem = "Adjusting kernel configuration and behavior to fit daily usage on the POCO X3 Pro.".into();
                 p.approach = "Setting up the kernel build toolchain, applying configuration changes step by step, and testing each build on the device with a boot image backup.".into();
-                p.outcome = "Actively maintained. Source code and updates are available in the GitHub repository.".into();
+                p.outcome = "Actively maintained. BakaSU screenshot shows kernel 4.19.404-g30426637 running on Android 16 with SuSFS v2.4.0 and SELinux Enforcing. Source code and releases are on GitHub.".into();
             }
             if let Some(p) = out.projects.iter_mut().find(|p| p.id == "webui-control-ksu") {
                 p.title = "KernelSU WebUI Control".into();
                 p.year = c.active_label.into();
                 p.role = "WebUI & System Integration Developer".into();
-                p.summary = "A web panel built on top of KernelSU to make device management simpler from one place.".into();
+                p.summary = "E404 Kernel R8 web panel on top of KernelSU to manage a POCO X3 Pro (vayu) from one place.".into();
                 p.problem = "Running the same shell commands repeatedly is inconvenient and easy to mistype.".into();
-                p.approach = "Wrapping KernelSU management tasks into a clear WebUI with simple controls, input validation, and readable command status.".into();
-                p.outcome = "Used for KernelSU-based device management. Code and updates live in the linked GitHub repository.".into();
+                p.approach = "Built with quick actions (System Check, Export Log, Update, Reload), tabs for Home, Network, Power, Display, Bench, and Update, plus live CPU cluster and Adreno 640 monitoring.".into();
+                p.outcome = "Used for KernelSU-based device management with root status, SELinux Enforcing, temperatures, and uptime visible directly. Source code and releases are on GitHub.".into();
             }
             for cap in out.capabilities.iter_mut() {
                 match cap.index.as_str() {
@@ -1473,18 +1524,18 @@ pub fn localize_data(data: &PortfolioData, lang: Lang) -> PortfolioData {
             ];
             if let Some(p) = out.projects.iter_mut().find(|p| p.id == "custom-kernel-poco-x3-pro") {
                 p.year = c.active_label.into(); p.role = "カスタムカーネル開発".into();
-                p.summary = "POCO X3 Pro 向けカスタムカーネルの構成調整、ビルド、実機テスト。".into();
+                p.summary = "POCO X3 Pro (vayu) 向け、Android 16・SuSFS v2.4.0 対応の 4.19.404-g30426637 カスタムカーネル開発と実機検証。".into();
                 p.problem = "POCO X3 Pro の日常利用に合わせてカーネル設定や挙動を調整する必要がありました。".into();
                 p.approach = "ビルド環境を整え、設定変更を段階的に適用したうえで、boot イメージのバックアップを取りつつ実機で確認しています。".into();
-                p.outcome = "現在も継続して保守中です。ソースコードと変更履歴は GitHub リポジトリで公開しています。".into();
+                p.outcome = "現在も保守中です。BakaSU 画面では 4.19.404-g30426637（Android 16、SuSFS v2.4.0、SELinux Enforcing）の稼働を確認できます。コードとリリースは GitHub にあります。".into();
             }
             if let Some(p) = out.projects.iter_mut().find(|p| p.id == "webui-control-ksu") {
                 p.title = "KernelSU ベース WebUI コントロール".into();
                 p.year = c.active_label.into(); p.role = "WebUI・システム連携開発".into();
-                p.summary = "KernelSU 上で端末設定を一か所から扱えるシンプルな Web パネル。".into();
+                p.summary = "KernelSU 上で POCO X3 Pro (vayu) を一か所から管理する E404 Kernel R8 WebUI パネル。".into();
                 p.problem = "同じシェルコマンドを毎回手入力するのは手間がかかり、打ち間違いも起きやすくなります。".into();
-                p.approach = "KernelSU の管理操作を分かりやすい UI にまとめ、入力チェックと実行結果の状態表示を加えました。".into();
-                p.outcome = "KernelSU 端末の管理に利用しています。コードと更新はリンク先の GitHub リポジトリにあります。".into();
+                p.approach = "システム確認・ログ出力・更新・再読み込みのボタン、ホーム／ネットワーク／電源／画面／ベンチ／更新タブ、CPU と Adreno 640 のリアルタイム監視を備えています。".into();
+                p.outcome = "root 状態、SELinux Enforcing、温度、稼働時間をまとめて確認しながら管理できます。コードとリリースは GitHub にあります。".into();
             }
             for cap in out.capabilities.iter_mut() {
                 match cap.index.as_str() {
@@ -1533,18 +1584,18 @@ pub fn localize_data(data: &PortfolioData, lang: Lang) -> PortfolioData {
             ];
             if let Some(p) = out.projects.iter_mut().find(|p| p.id == "custom-kernel-poco-x3-pro") {
                 p.year = c.active_label.into(); p.role = "第三方内核开发".into();
-                p.summary = "面向 POCO X3 Pro 的内核配置、编译与日常实机测试。".into();
+                p.summary = "面向 POCO X3 Pro (vayu) 的 4.19.404-g30426637 内核配置、编译与实机测试，适配 Android 16 与 SuSFS v2.4.0。".into();
                 p.problem = "需要根据 POCO X3 Pro 的日常使用需求调整内核配置与行为。".into();
                 p.approach = "搭建编译工具链，分阶段应用配置改动，并在保留原厂 boot 镜像备份的前提下进行真机测试。".into();
-                p.outcome = "仍在持续维护中，源码与更新内容均发布在 GitHub 仓库。".into();
+                p.outcome = "持续维护中。BakaSU 截图显示 4.19.404-g30426637 在 Android 16、SuSFS v2.4.0 和 SELinux Enforcing 下运行。源码和发布包在 GitHub。".into();
             }
             if let Some(p) = out.projects.iter_mut().find(|p| p.id == "webui-control-ksu") {
                 p.title = "基于 KernelSU 的 WebUI 控制面板".into();
                 p.year = c.active_label.into(); p.role = "WebUI 与系统集成开发".into();
-                p.summary = "运行在 KernelSU 上的网页控制面板，便于集中管理设备设置。".into();
+                p.summary = "运行在 KernelSU 上的 E404 Kernel R8 网页控制面板，便于集中管理 POCO X3 Pro (vayu)。".into();
                 p.problem = "反复输入相同的 shell 命令既繁琐，也容易输错参数。".into();
-                p.approach = "将常用管理操作整理为清晰的 WebUI，加入输入校验与命令执行状态提示。".into();
-                p.outcome = "用于基于 KernelSU 的设备管理，代码和更新见 GitHub 仓库。".into();
+                p.approach = "提供系统检查、导出日志、更新与刷新快捷操作，包含主页、网络、电源、显示、跑分、更新标签页以及 CPU 和 Adreno 640 监控。".into();
+                p.outcome = "可直观查看 root 状态、SELinux Enforcing、温度与运行时间。代码与发布页见 GitHub 仓库。".into();
             }
             for cap in out.capabilities.iter_mut() {
                 match cap.index.as_str() {
@@ -1593,18 +1644,18 @@ pub fn localize_data(data: &PortfolioData, lang: Lang) -> PortfolioData {
             ];
             if let Some(p) = out.projects.iter_mut().find(|p| p.id == "custom-kernel-poco-x3-pro") {
                 p.year = c.active_label.into(); p.role = "커스텀 커널 개발".into();
-                p.summary = "POCO X3 Pro용 커스텀 커널의 구성, 빌드, 실기기 테스트.".into();
+                p.summary = "Android 16 및 SuSFS v2.4.0 환경의 POCO X3 Pro (vayu)용 4.19.404-g30426637 커스텀 커널 개발과 테스트.".into();
                 p.problem = "일상적인 POCO X3 Pro 사용 환경에 맞춰 커널 설정과 동작을 조정할 필요가 있었습니다.".into();
                 p.approach = "빌드 툴체인을 구성하고 변경 사항을 단계별로 적용한 뒤, boot 이미지 백업을 유지하며 기기에서 테스트합니다.".into();
-                p.outcome = "꾸준히 유지보수 중이며, 소스와 변경 내역은 GitHub 저장소에서 확인할 수 있습니다.".into();
+                p.outcome = "꾸준히 유지보수 중입니다. BakaSU 화면에서 4.19.404-g30426637(Android 16, SuSFS v2.4.0, SELinux Enforcing) 동작을 확인할 수 있습니다.".into();
             }
             if let Some(p) = out.projects.iter_mut().find(|p| p.id == "webui-control-ksu") {
                 p.title = "KernelSU 기반 WebUI 컨트롤".into();
                 p.year = c.active_label.into(); p.role = "WebUI 및 시스템 연동 개발".into();
-                p.summary = "KernelSU 위에서 기기 설정을 간편하게 관리할 수 있는 웹 패널.".into();
+                p.summary = "KernelSU 위에서 POCO X3 Pro (vayu) 설정을 한곳에서 관리하는 E404 Kernel R8 WebUI 패널.".into();
                 p.problem = "반복적인 셸 명령 입력은 번거롭고 오타 위험이 큽니다.".into();
-                p.approach = "자주 쓰는 KernelSU 관리 기능을 간결한 WebUI로 묶고 입력 검증과 실행 결과 표시를 넣었습니다.".into();
-                p.outcome = "KernelSU 기반 기기 관리에 활용하며, 코드와 업데이트는 연결된 GitHub 저장소에 있습니다.".into();
+                p.approach = "시스템 점검, 로그 내보내기, 업데이트, 새로고침 버튼과 홈/네트워크/전원/화면/벤치/업데이트 탭, CPU 및 Adreno 640 실시간 모니터링을 담았습니다.".into();
+                p.outcome = "루트 상태, SELinux Enforcing, 온도, 가동 시간을 한눈에 확인할 수 있으며 코드와 릴리스는 GitHub 저장소에 있습니다.".into();
             }
             for cap in out.capabilities.iter_mut() {
                 match cap.index.as_str() {
@@ -1653,18 +1704,18 @@ pub fn localize_data(data: &PortfolioData, lang: Lang) -> PortfolioData {
             ];
             if let Some(p) = out.projects.iter_mut().find(|p| p.id == "custom-kernel-poco-x3-pro") {
                 p.year = c.active_label.into(); p.role = "Разработка кастомного ядра".into();
-                p.summary = "Разработка, настройка, сборка и ежедневное тестирование кастомного ядра для POCO X3 Pro.".into();
+                p.summary = "Разработка, сборка и тестирование кастомного ядра 4.19.404-g30426637 для POCO X3 Pro (vayu) на Android 16 с SuSFS v2.4.0.".into();
                 p.problem = "Нужно было адаптировать конфигурацию и поведение ядра под повседневное использование POCO X3 Pro.".into();
                 p.approach = "Настройка сборочного окружения, пошаговые изменения конфигурации и проверка каждой сборки на устройстве с резервной копией boot image.".into();
-                p.outcome = "Проект активно поддерживается. Исходный код и изменения доступны в репозитории GitHub.".into();
+                p.outcome = "Проект поддерживается. Скриншот BakaSU подтверждает работу 4.19.404-g30426637 на Android 16 с SuSFS v2.4.0 и SELinux Enforcing. Код и релизы на GitHub.".into();
             }
             if let Some(p) = out.projects.iter_mut().find(|p| p.id == "webui-control-ksu") {
                 p.title = "WebUI Control на базе KernelSU".into();
                 p.year = c.active_label.into(); p.role = "WebUI и системная интеграция".into();
-                p.summary = "Веб-панель поверх KernelSU для удобного управления настройками устройства в одном месте.".into();
+                p.summary = "Веб-панель E404 Kernel R8 поверх KernelSU для управления POCO X3 Pro (vayu) в одном месте.".into();
                 p.problem = "Постоянно вводить одинаковые shell-команды неудобно и легко ошибиться.".into();
-                p.approach = "Обернул управление KernelSU в аккуратный WebUI с простыми переключателями, проверкой ввода и понятным статусом выполнения.".into();
-                p.outcome = "Используется для управления устройствами с KernelSU. Код и обновления размещены в репозитории GitHub.".into();
+                p.approach = "Быстрые действия (проверка системы, экспорт лога, обновление, перезагрузка), вкладки главной, сети, питания, экрана, тестов и обновлений, а также мониторинг CPU и Adreno 640.".into();
+                p.outcome = "Отображает статус root, SELinux Enforcing, температуры и аптайм. Код и релизы размещены на GitHub.".into();
             }
             for cap in out.capabilities.iter_mut() {
                 match cap.index.as_str() {
@@ -1713,18 +1764,18 @@ pub fn localize_data(data: &PortfolioData, lang: Lang) -> PortfolioData {
             ];
             if let Some(p) = out.projects.iter_mut().find(|p| p.id == "custom-kernel-poco-x3-pro") {
                 p.year = c.active_label.into(); p.role = "Desarrollador de kernel".into();
-                p.summary = "Desarrollo, configuración, compilación y pruebas diarias del kernel para POCO X3 Pro.".into();
+                p.summary = "Desarrollo, compilación y pruebas diarias del kernel 4.19.404-g30426637 para POCO X3 Pro (vayu) en Android 16 con SuSFS v2.4.0.".into();
                 p.problem = "Ajustar la configuración y el comportamiento del kernel al uso diario del POCO X3 Pro.".into();
                 p.approach = "Preparar el entorno de compilación, aplicar cambios gradualmente y probar cada build en el equipo con respaldo de boot image.".into();
-                p.outcome = "En mantenimiento activo. El código y los cambios están disponibles en GitHub.".into();
+                p.outcome = "En mantenimiento activo. La captura de BakaSU muestra 4.19.404-g30426637 en Android 16 con SuSFS v2.4.0 y SELinux Enforcing. Código y lanzamientos en GitHub.".into();
             }
             if let Some(p) = out.projects.iter_mut().find(|p| p.id == "webui-control-ksu") {
                 p.title = "WebUI Control basado en KernelSU".into();
                 p.year = c.active_label.into(); p.role = "WebUI e integración de sistema".into();
-                p.summary = "Panel web sobre KernelSU para gestionar ajustes del dispositivo desde un único lugar.".into();
+                p.summary = "Panel web E404 Kernel R8 sobre KernelSU para gestionar un POCO X3 Pro (vayu) desde un único lugar.".into();
                 p.problem = "Repetir comandos de shell con frecuencia resulta incómodo y propenso a errores.".into();
-                p.approach = "Reunir las opciones de KernelSU en una WebUI clara con validación de datos y estado de ejecución.".into();
-                p.outcome = "Utilizado para gestión de dispositivos con KernelSU. Código y actualizaciones en GitHub.".into();
+                p.approach = "Incluye acciones rápidas (revisión del sistema, exportar registro, actualización, recarga), pestañas de inicio, red, energía, pantalla, bench y update, además de monitor de CPU y Adreno 640.".into();
+                p.outcome = "Muestra estado root, SELinux Enforcing, temperaturas y uptime directamente. Código y lanzamientos en GitHub.".into();
             }
             for cap in out.capabilities.iter_mut() {
                 match cap.index.as_str() {
@@ -1773,18 +1824,18 @@ pub fn localize_data(data: &PortfolioData, lang: Lang) -> PortfolioData {
             ];
             if let Some(p) = out.projects.iter_mut().find(|p| p.id == "custom-kernel-poco-x3-pro") {
                 p.year = c.active_label.into(); p.role = "Desenvolvedor de kernel".into();
-                p.summary = "Desenvolvimento, configuração, compilação e testes diários do kernel para POCO X3 Pro.".into();
+                p.summary = "Desenvolvimento, compilação e testes diários do kernel 4.19.404-g30426637 para POCO X3 Pro (vayu) no Android 16 com SuSFS v2.4.0.".into();
                 p.problem = "Ajustar configuração e comportamento do kernel para o uso diário no POCO X3 Pro.".into();
                 p.approach = "Configurar o toolchain, aplicar mudanças em etapas e testar cada build no aparelho com backup da boot image.".into();
-                p.outcome = "Em manutenção ativa. Código e atualizações estão disponíveis no GitHub.".into();
+                p.outcome = "Em manutenção ativa. A captura do BakaSU mostra 4.19.404-g30426637 no Android 16 com SuSFS v2.4.0 e SELinux Enforcing. Código e versões no GitHub.".into();
             }
             if let Some(p) = out.projects.iter_mut().find(|p| p.id == "webui-control-ksu") {
                 p.title = "WebUI Control baseado em KernelSU".into();
                 p.year = c.active_label.into(); p.role = "WebUI e integração de sistema".into();
-                p.summary = "Painel web sobre KernelSU para organizar os ajustes do dispositivo em um só lugar.".into();
+                p.summary = "Painel web E404 Kernel R8 sobre KernelSU para organizar o POCO X3 Pro (vayu) em um só lugar.".into();
                 p.problem = "Executar os mesmos comandos no shell repetidamente é pouco prático e sujeito a erros.".into();
-                p.approach = "Agrupar os controles do KernelSU em uma WebUI clara, com validação de entrada e status de execução.".into();
-                p.outcome = "Usado para gerenciar aparelhos com KernelSU. Código e atualizações no GitHub.".into();
+                p.approach = "Traz ações rápidas (checagem do sistema, exportar log, atualizar, recarregar), abas de início, rede, energia, tela, bench e update, e monitoramento de CPU e Adreno 640.".into();
+                p.outcome = "Mostra status root, SELinux Enforcing, temperaturas e uptime em tempo real. Código e versões no GitHub.".into();
             }
             for cap in out.capabilities.iter_mut() {
                 match cap.index.as_str() {
@@ -1833,18 +1884,18 @@ pub fn localize_data(data: &PortfolioData, lang: Lang) -> PortfolioData {
             ];
             if let Some(p) = out.projects.iter_mut().find(|p| p.id == "custom-kernel-poco-x3-pro") {
                 p.year = c.active_label.into(); p.role = "Custom-Kernel-Entwickler".into();
-                p.summary = "Entwicklung, Konfiguration, Build und tägliche Tests für das POCO X3 Pro.".into();
+                p.summary = "Entwicklung, Build und Tests des Kernels 4.19.404-g30426637 für das POCO X3 Pro (vayu) unter Android 16 mit SuSFS v2.4.0.".into();
                 p.problem = "Kernel-Konfiguration und Verhalten sollten an den Alltag auf dem POCO X3 Pro angepasst werden.".into();
                 p.approach = "Build-Toolchain einrichten, Änderungen schrittweise testen und dabei stets ein Backup des Boot-Images bereithalten.".into();
-                p.outcome = "Wird laufend gepflegt. Quellcode und Änderungen liegen im GitHub-Repository.".into();
+                p.outcome = "Laufend gepflegt. Der BakaSU-Screenshot zeigt 4.19.404-g30426637 unter Android 16 mit SuSFS v2.4.0 und SELinux Enforcing. Code und Releases liegen auf GitHub.".into();
             }
             if let Some(p) = out.projects.iter_mut().find(|p| p.id == "webui-control-ksu") {
                 p.title = "KernelSU WebUI Control".into();
                 p.year = c.active_label.into(); p.role = "WebUI- & Systemintegration".into();
-                p.summary = "Weboberfläche auf KernelSU-Basis zur einfachen Geräteverwaltung an einem Ort.".into();
+                p.summary = "E404-Kernel-R8-Weboberfläche auf KernelSU-Basis zur Verwaltung des POCO X3 Pro (vayu) an einem Ort.".into();
                 p.problem = "Wiederkehrende Shell-Befehle sind umständlich und anfällig für Tippfehler.".into();
-                p.approach = "Häufige KernelSU-Funktionen in einer klaren WebUI mit Eingabeprüfung und Statusmeldung bündeln.".into();
-                p.outcome = "Im Einsatz für KernelSU-Geräte. Code und Updates stehen im verlinkten GitHub-Repository.".into();
+                p.approach = "Schnellaktionen (Systemprüfung, Log-Export, Update, Neu laden), Tabs für Start, Netzwerk, Energie, Display, Bench und Update sowie CPU- und Adreno-640-Anzeige.".into();
+                p.outcome = "Zeigt Root-Status, SELinux Enforcing, Temperaturen und Uptime direkt an. Code und Releases stehen auf GitHub.".into();
             }
             for cap in out.capabilities.iter_mut() {
                 match cap.index.as_str() {
@@ -1893,18 +1944,18 @@ pub fn localize_data(data: &PortfolioData, lang: Lang) -> PortfolioData {
             ];
             if let Some(p) = out.projects.iter_mut().find(|p| p.id == "custom-kernel-poco-x3-pro") {
                 p.year = c.active_label.into(); p.role = "Développeur kernel".into();
-                p.summary = "Développement, configuration, compilation et tests quotidiens du kernel POCO X3 Pro.".into();
+                p.summary = "Développement, compilation et tests quotidiens du kernel 4.19.404-g30426637 pour POCO X3 Pro (vayu) sous Android 16 avec SuSFS v2.4.0.".into();
                 p.problem = "Adapter la configuration et le comportement du kernel à un usage quotidien sur POCO X3 Pro.".into();
                 p.approach = "Préparer la chaîne de compilation, appliquer les changements par étapes et tester chaque build avec une sauvegarde du boot image.".into();
-                p.outcome = "Maintenu activement. Le code source et les changements sont disponibles sur GitHub.".into();
+                p.outcome = "Maintenu activement. La capture BakaSU montre 4.19.404-g30426637 sous Android 16 avec SuSFS v2.4.0 et SELinux Enforcing. Code et versions sur GitHub.".into();
             }
             if let Some(p) = out.projects.iter_mut().find(|p| p.id == "webui-control-ksu") {
                 p.title = "WebUI Control basé sur KernelSU".into();
                 p.year = c.active_label.into(); p.role = "WebUI et intégration système".into();
-                p.summary = "Panneau web au-dessus de KernelSU pour gérer les réglages du téléphone au même endroit.".into();
+                p.summary = "Panneau web E404 Kernel R8 au-dessus de KernelSU pour gérer le POCO X3 Pro (vayu) au même endroit.".into();
                 p.problem = "Saisir les mêmes commandes shell à répétition est fastidieux et source d'erreurs.".into();
-                p.approach = "Regrouper les contrôles KernelSU dans une WebUI claire avec validation des entrées et retour d'état.".into();
-                p.outcome = "Utilisé pour gérer des appareils sous KernelSU. Code et mises à jour sur GitHub.".into();
+                p.approach = "Actions rapides (vérification système, export des journaux, mise à jour, rechargement), onglets accueil, réseau, énergie, écran, bench et update, ainsi que le suivi CPU et Adreno 640.".into();
+                p.outcome = "Affiche directement l'état root, SELinux Enforcing, les températures et l'uptime. Code et versions sur GitHub.".into();
             }
             for cap in out.capabilities.iter_mut() {
                 match cap.index.as_str() {

@@ -1,6 +1,8 @@
 use crate::components::banner_video::BannerVideo;
 use crate::i18n::{copy, format_count};
-use crate::models::{safe_media_url, Lang, LoadState, PortfolioData, Project, ALL_CATEGORY};
+use crate::models::{
+    safe_http_url, safe_media_url, Lang, LoadState, PortfolioData, Project, ALL_CATEGORY,
+};
 use leptos::ev;
 use leptos::html;
 use leptos::prelude::*;
@@ -277,6 +279,7 @@ pub fn ProjectsSection(
                                     <div>
                                         {featured_opt.map(|project| {
                                             let p_click = project.clone();
+                                            let releases_url = safe_http_url(&project.releases_url);
                                             let video_url = safe_media_url(&project.video_url);
                                             let poster_url = safe_media_url(&project.poster_url);
                                             let video_alt = project
@@ -360,7 +363,7 @@ pub fn ProjectsSection(
                                                                 })
                                                                 .collect_view()}
                                                         </ul>
-                                                        <div>
+                                                        <div class="featured-cta-group">
                                                             <button
                                                                 type="button"
                                                                 class="btn btn-primary"
@@ -368,6 +371,17 @@ pub fn ProjectsSection(
                                                             >
                                                                 {move || copy(lang.get()).read_summary}
                                                             </button>
+                                                            {releases_url.map(|url| view! {
+                                                                <a
+                                                                    href=url
+                                                                    target="_blank"
+                                                                    rel="noopener noreferrer"
+                                                                    referrerpolicy="no-referrer"
+                                                                    class="btn btn-secondary"
+                                                                >
+                                                                    {move || copy(lang.get()).dialog_open_releases}
+                                                                </a>
+                                                            })}
                                                         </div>
                                                     </div>
                                                 </article>
